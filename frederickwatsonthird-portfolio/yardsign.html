@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YardSign Case Study — Frederick (Rick) Watson</title>
+  <meta name="description" content="YardSign responsive web, tablet, and mobile UX case study by Frederick (Rick) Watson — multi-sided community marketplace, 10-participant remote usability study, and privacy-first geolocation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html" class="active">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Case Study Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow">Case Study 01 · Responsive Product UX</span>
+        <h1>YardSign bridges physical neighborhood boards and digital access.</h1>
+        <p class="hero-sub">
+          A multi-sided community service platform connecting neighborhood hosts, local volunteers, and community funders across desktop, tablet, and mobile — designed for equitable access including non-smartphone residents.
+        </p>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Role</div>
+            <div class="meta-v">Solo E2E UXD &amp; UXR</div>
+          </div>
+          <div>
+            <div class="meta-k">Platforms</div>
+            <div class="meta-v">Desktop, Tablet &amp; Mobile</div>
+          </div>
+          <div>
+            <div class="meta-k">Validation</div>
+            <div class="meta-v">10 Remote Participants (2×5)</div>
+          </div>
+          <div>
+            <div class="meta-k">Methods</div>
+            <div class="meta-v">2-Week Design Sprint, IA, WCAG</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Mockup -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="visual-stage transparent-stage">
+          <img src="assets/yardsign/ys_hero.png" alt="YardSign desktop and mobile companion screens" style="max-height:440px;" />
+          <p class="visual-caption">Companion desktop and mobile views pairing community bulletin cards with persistent navigation drawers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Competitive Research -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · Discovery &amp; Competitive Gaps</span>
+            <h2>Community research exposed trust gaps and digital-access barriers</h2>
+            <p class="section-lead">Shifting commutes and neighborhood change reduced the reach of physical yard signs and flyers, yet existing digital platforms left underserved residents behind.</p>
+          </div>
+        </div>
+
+        <div class="cs-split wide-media">
+          <div class="hairline-list">
+            <div class="hairline-row">
+              <span class="row-num emerald">A</span>
+              <div>
+                <h3>Public-Service Resident (No Smartphone)</h3>
+                <p>Relying on library desktops to promote neighborhood potlucks, yard sales, and library events after flyers proved expensive and inconsistent.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num">B</span>
+              <div>
+                <h3>New Local Volunteer</h3>
+                <p>Commuting student seeking free and paid volunteer opportunities in nearby underserved neighborhoods, easily missing physical flyers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Verified Local Trust</th>
+                  <th>User-Controlled Help</th>
+                  <th>Off-Platform Reach</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>YardSign</td>
+                  <td>Blurred radius until approved</td>
+                  <td>Direct community terms</td>
+                  <td>Physical mail &amp; shared web</td>
+                </tr>
+                <tr>
+                  <td>Nextdoor</td>
+                  <td>Noisy neighborhood feed</td>
+                  <td>Ad-driven visibility</td>
+                  <td>App account required</td>
+                </tr>
+                <tr>
+                  <td>Facebook Marketplace</td>
+                  <td>Broad, uneven profiles</td>
+                  <td>Commerce-first model</td>
+                  <td>Social login required</td>
+                </tr>
+                <tr>
+                  <td>Craigslist</td>
+                  <td>Anonymous listings</td>
+                  <td>Minimal safety controls</td>
+                  <td>Web-only directory</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Platform IA -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · Information Architecture</span>
+            <h2>Companion mobile and desktop journeys inside a flat IA</h2>
+          </div>
+        </div>
+
+        <div class="cs-split wide-media">
+          <div class="hairline-list">
+            <div class="hairline-row">
+              <span class="row-num">01</span>
+              <div>
+                <h3>Progressive Enhancement (Mobile)</h3>
+                <p>Designed mobile-first for residents discovering opportunities and posting signs on the go without heavy navigation overhead.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num emerald">02</span>
+              <div>
+                <h3>Graceful Companion (Desktop)</h3>
+                <p>Built full desktop parity so neighbors using shared library computers or household screens can publish and manage community boards easily.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num">03</span>
+              <div>
+                <h3>Two Linear Critical User Journeys</h3>
+                <p>Kept Sign Creation (Journey 1) and Discover &amp; Apply (Journey 2) linear within three steps from Home while keeping top-level navigation flat.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-stage">
+            <svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YardSign dual-journey sitemap showing Home branching to six destinations with Journey 1 Create a Sign and Journey 2 Discover Signs">
+              <!-- Connectors from Home -->
+              <line x1="350" y1="62" x2="350" y2="96" stroke="#475569" stroke-width="1.8"/>
+              <line x1="65" y1="96" x2="635" y2="96" stroke="#475569" stroke-width="1.8"/>
+              <line x1="65" y1="96" x2="65" y2="128" stroke="#475569" stroke-width="1.8"/>
+              <line x1="175" y1="96" x2="175" y2="128" stroke="#475569" stroke-width="1.8"/>
+              <line x1="295" y1="96" x2="295" y2="128" stroke="#34D399" stroke-width="2"/>
+              <line x1="425" y1="96" x2="425" y2="128" stroke="#38BDF8" stroke-width="2"/>
+              <line x1="540" y1="96" x2="540" y2="128" stroke="#475569" stroke-width="1.8"/>
+              <line x1="635" y1="96" x2="635" y2="128" stroke="#475569" stroke-width="1.8"/>
+
+              <!-- Vertical Journey Chains -->
+              <line x1="295" y1="174" x2="295" y2="216" stroke="#34D399" stroke-width="2"/>
+              <line x1="295" y1="262" x2="295" y2="300" stroke="#34D399" stroke-width="2"/>
+              <line x1="425" y1="174" x2="425" y2="216" stroke="#38BDF8" stroke-width="2"/>
+              <line x1="425" y1="262" x2="425" y2="300" stroke="#38BDF8" stroke-width="2"/>
+
+              <!-- Root: Home -->
+              <rect x="290" y="18" width="120" height="44" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="350" y="45" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Home</text>
+
+              <!-- Row 1 Nodes -->
+              <rect x="20" y="128" width="90" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <text x="65" y="155" fill="#CBD5E1" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Profile</text>
+
+              <rect x="125" y="128" width="100" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <text x="175" y="155" fill="#CBD5E1" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Messages</text>
+
+              <rect x="235" y="128" width="120" height="46" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>
+              <text x="295" y="156" fill="#ECFDF5" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Discover Signs</text>
+
+              <rect x="368" y="128" width="114" height="46" rx="8" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8"/>
+              <text x="425" y="156" fill="#F0F9FF" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Create a Sign</text>
+
+              <rect x="494" y="128" width="92" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <text x="540" y="155" fill="#CBD5E1" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Funding</text>
+
+              <rect x="595" y="128" width="84" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <text x="637" y="155" fill="#CBD5E1" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Settings</text>
+
+              <!-- Journey 2 Steps -->
+              <rect x="235" y="216" width="120" height="46" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+              <text x="295" y="244" fill="#F8FAFC" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Apply / RSVP</text>
+
+              <rect x="235" y="300" width="120" height="46" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+              <text x="295" y="328" fill="#F8FAFC" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Confirmation</text>
+
+              <!-- Journey 1 Steps -->
+              <rect x="368" y="216" width="114" height="46" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="425" y="244" fill="#F8FAFC" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Dual Preview</text>
+
+              <rect x="368" y="300" width="114" height="46" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="425" y="328" fill="#F8FAFC" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">Confirmation</text>
+
+              <!-- Legend -->
+              <circle cx="520" cy="312" r="5" fill="#38BDF8"/>
+              <text x="532" y="316" fill="#94A3B8" font-family="DM Sans, sans-serif" font-size="12">Journey 1 · Post a Sign</text>
+              <circle cx="520" cy="336" r="5" fill="#34D399"/>
+              <text x="532" y="340" fill="#94A3B8" font-family="DM Sans, sans-serif" font-size="12">Journey 2 · Discover &amp; Apply</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usability Study -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">03 · Usability Validation</span>
+            <h2>Ten remote participants validated drawers and surfaced two flow gaps</h2>
+          </div>
+        </div>
+
+        <div class="stats-band">
+          <div>
+            <div class="metric-val sky">10</div>
+            <div class="metric-label">Remote Participants</div>
+          </div>
+          <div>
+            <div class="metric-val">2 × 5</div>
+            <div class="metric-label">Split Study Cohorts</div>
+          </div>
+          <div>
+            <div class="metric-val">30–60 min</div>
+            <div class="metric-label">Unmoderated Sessions</div>
+          </div>
+          <div>
+            <div class="metric-val emerald">3</div>
+            <div class="metric-label">Responsive Breakpoints</div>
+          </div>
+        </div>
+
+        <div class="pillars-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="pillar-item sky">
+            <h3>Navigation drawers scaled cleanly</h3>
+            <p>Participants praised persistent drawers for organizing tools without crowding desktop, tablet, or mobile screens.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>Post categorization ambiguity</h3>
+            <p>Users asked for direct separation between volunteer/service listings and neighborhood social events across both journeys.</p>
+          </div>
+          <div class="pillar-item emerald">
+            <h3>Off-platform mail resonated strongly</h3>
+            <p>Offering responsible physical mailouts directly addressed digital-literacy and device-access barriers for underserved neighbors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Iteration -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · Key Design Iteration &amp; Risk Mitigation</span>
+            <h2>Testing drove a split mobile preview and privacy-blurred geolocation</h2>
+          </div>
+        </div>
+
+        <div class="cs-split">
+          <div class="visual-stage transparent-stage">
+            <img src="assets/yardsign/ys_mobile_split.png" alt="YardSign split mobile preview Page 1 of 2 and Page 2 of 2" style="max-height:460px;" />
+            <p class="visual-caption">Mobile preview split into Page 1 of 2 (Community Board View) and Page 2 of 2 (Blurred Geolocation Detail View).</p>
+          </div>
+
+          <div class="hairline-list">
+            <div class="hairline-row">
+              <span class="row-num">01</span>
+              <div>
+                <h3>Split Mobile Preview (Page 1 of 2 / Page 2 of 2)</h3>
+                <p>Replaced a cramped single-screen summary so mobile posters can inspect both their Board Card and Application Detail views clearly before publishing.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num emerald">02</span>
+              <div>
+                <h3>Approximate Geolocation Radius</h3>
+                <p>Masked exact home addresses inside a neighborhood radius until an application is approved — mitigating physical safety and privacy risk on community boards.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num">03</span>
+              <div>
+                <h3>Contextual Inline Tips</h3>
+                <p>Surfaced organic guidance (including free off-platform physical mailouts) right at confirmation instead of burying key equity features in settings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Form-Factor Switcher -->
+    <section class="section section-border">
+      <div class="container" data-switcher>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">05 · Responsive Systems &amp; Accessibility</span>
+            <h2>One card and drawer language across three form factors</h2>
+            <p class="section-lead">Switch views below to inspect how the design system adapts from desktop bulletin grids to tablet and mobile creation flows.</p>
+          </div>
+        </div>
+
+        <div class="switcher-bar" role="tablist" aria-label="YardSign responsive artifact views">
+          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">All 3 Devices Trio</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Desktop Confirmation &amp; Tips</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Desktop Bulletin Wireframe</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Mobile Split Preview</button>
+        </div>
+
+        <div class="switch-panel active" role="tabpanel">
+          <div class="visual-stage transparent-stage">
+            <img src="assets/yardsign/ys_responsive_trio.png" alt="YardSign responsive laptop, tablet, and mobile layouts" style="max-height:480px;" />
+            <p class="visual-caption">WCAG color contrast, semantic heading hierarchy for screen readers, and consistent card structure across desktop, tablet, and mobile.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage">
+            <img src="assets/yardsign/ys_desktop_posted.png" alt="YardSign desktop Sign Posted view with inline tip and dual preview" style="max-height:480px;border-radius:10px;" />
+            <p class="visual-caption">Desktop confirmation state pairing side-by-side Community Board and Application Detail previews with the inline off-platform mail tip.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage">
+            <img src="assets/yardsign/ys_wireframe_desktop.png" alt="YardSign desktop bulletin board wireframe" style="max-height:480px;border-radius:10px;" />
+            <p class="visual-caption">Early desktop bulletin layout balancing left navigation drawer, scannable sign cards, and local community context rail.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage transparent-stage">
+            <img src="assets/yardsign/ys_mobile_split.png" alt="YardSign split mobile preview screens" style="max-height:480px;" />
+            <p class="visual-caption">Two-step mobile preview balancing spatial clarity with approximate geolocation privacy before final confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes & Next Case Study -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="cs-split">
+          <div>
+            <span class="eyebrow emerald">Validated Outcomes</span>
+            <div class="hairline-list">
+              <div class="hairline-row">
+                <span class="row-num emerald">✓</span>
+                <div><p>Sign Creation flow validated across desktop, tablet, and mobile with 10 remote participants.</p></div>
+              </div>
+              <div class="hairline-row">
+                <span class="row-num emerald">✓</span>
+                <div><p>Separated volunteer/service listings from neighborhood events for clearer discovery.</p></div>
+              </div>
+              <div class="hairline-row">
+                <span class="row-num emerald">✓</span>
+                <div><p>Validated off-platform physical mail flow to serve non-smartphone community members.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">Next Steps for Launch</span>
+            <div class="hairline-list">
+              <div class="hairline-row">
+                <span class="row-num">01</span>
+                <div><p>Run full usability testing and iteration on Journey 2 (volunteer and event discovery).</p></div>
+              </div>
+              <div class="hairline-row">
+                <span class="row-num">02</span>
+                <div><p>Co-design community-funded volunteer matching with local philanthropic organizations.</p></div>
+              </div>
+              <div class="hairline-row">
+                <span class="row-num">03</span>
+                <div><p>Complete engineering handoff specifications and functional beta QA testing.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-study">
+          <div>
+            <span class="eyebrow emerald">Next Case Study</span>
+            <h3>Check-In — Accessibility-First Movie &amp; QR App</h3>
+            <p>Roughly 20 double-blind participants, critique-driven WCAG visual overhaul, and live interactive Figma prototype.</p>
+          </div>
+          <a class="btn btn-primary" href="checkin.html">View Check-In →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">Frederick (Rick) Watson · UX &amp; Product Designer</div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="mailto:frederickwatsonthird@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/rick-watson" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
