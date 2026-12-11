@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musik "Lyrics View" Feature Rationale — Frederick (Rick) Watson</title>
+  <meta name="description" content="iOS music player Lyrics View micro-interaction and accessibility feature study completed for the Accenture Product Design Virtual Experience Program by Frederick (Rick) Watson." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html" class="active">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow emerald">Feature Study 04 · Media Player UX &amp; Interaction Rationale</span>
+        <h1>Musik — "Lyrics View" Feature Rationale</h1>
+        <p class="hero-sub">
+          A focused iOS media-player feature exploration completed as part of the Accenture Product Design Virtual Experience Program. The brief called for adding real-time lyrics to an existing "Playing Now" screen for young-adult iPhone listeners (ages 16–21) — while I expanded the scope to ensure accessibility for hearing-challenged listeners without disrupting album-art immersion.
+        </p>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Context</div>
+            <div class="meta-v">Accenture Product Design Program</div>
+          </div>
+          <div>
+            <div class="meta-k">Platform</div>
+            <div class="meta-v">iOS Mobile Media Player</div>
+          </div>
+          <div>
+            <div class="meta-k">Focus</div>
+            <div class="meta-v">Micro-Interactions &amp; Accessibility</div>
+          </div>
+          <div>
+            <div class="meta-k">Timeline</div>
+            <div class="meta-v">July 2023</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Dual-Intent Framing -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Problem &amp; User Needs</span>
+            <h2>Balancing lyric utility with unobstructed album-art immersion</h2>
+            <p class="section-lead">Adding lyrics to a media player isn't just dropping text on a screen — it requires serving active readers while staying invisible to listeners who don't want lyrics.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-item emerald">
+            <h3>Hearing Accessibility</h3>
+            <p>Provides real-time visual lyric support for users with hearing challenges — broadening inclusion beyond the baseline 16–21 demographic.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>Rehearsal &amp; Karaoke</h3>
+            <p>Clearly distinguishes the currently sung line from upcoming phrasing so listeners can follow along in real time.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>Quick Lyric Lookup</h3>
+            <p>Lets listeners check a line mid-song and scrub back to specific moments without leaving the "Playing Now" surface.</p>
+          </div>
+          <div class="pillar-item emerald">
+            <h3>Non-Intrusive Immersion</h3>
+            <p>Preserves full album-art appreciation for listeners who never open lyrics by keeping mode controls lightweight and fade-aware.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screen Switcher -->
+    <section class="section section-border">
+      <div class="container" data-switcher>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">Interactive Exploration</span>
+            <h2>Comparing the baseline screen against two lyrics entry patterns</h2>
+            <p class="section-lead">Switch between the original screen and both interaction explorations to inspect the trade-offs in discoverability, visual weight, and playback ergonomics. Click any screen to zoom.</p>
+          </div>
+        </div>
+
+        <div class="switcher-bar" role="tablist" aria-label="Musik Lyrics View Explorations">
+          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">Recommended · Art / Lyrics Toggle</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Exploration B · Toolbar Icon</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Baseline · Previous Design</button>
+        </div>
+
+        <!-- Panel 1: Recommended -->
+        <div class="switch-panel active" role="tabpanel">
+          <div class="cs-split wide-text">
+            <div>
+              <span class="project-num emerald">Recommended Design · Option A</span>
+              <h3>On-tap Art / Lyrics segmented toggle + repositioned scrubber</h3>
+              <div class="hairline-list" style="margin-top:20px;">
+                <div class="hairline-row">
+                  <span class="row-num emerald">01</span>
+                  <div>
+                    <h3>High-Clarity Mode Toggle</h3>
+                    <p>Appears on screen tap and becomes transparent when idle — preserving album-art immersion while clearly signaling both modes. Sharing the play button's blue accent makes the active state readable at a glance.</p>
+                  </div>
+                </div>
+                <div class="hairline-row">
+                  <span class="row-num">02</span>
+                  <div>
+                    <h3>Gestalt Readability Hierarchy</h3>
+                    <p>Maximizes vertical viewport space for lyrics, using bold white figure-ground contrast for the active line and muted opacity for past and upcoming lines.</p>
+                  </div>
+                </div>
+                <div class="hairline-row">
+                  <span class="row-num emerald">03</span>
+                  <div>
+                    <h3>Ergonomic Scrubber Placement</h3>
+                    <p>Moves the progress scrubber <em>above</em> the track title and artist so listeners scrubbing through a song while reading lyrics stay tightly anchored to the lyric viewport.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="visual-stage transparent-stage">
+              <button class="phone-zoom-btn" type="button" data-lightbox-src="assets/musik/musik_explore_toggle.png" data-lightbox-title="Musik Recommended Design — Art / Lyrics Toggle &amp; Repositioned Scrubber" aria-label="Zoom Recommended Lyrics View design">
+                <img src="assets/musik/musik_explore_toggle.png" alt="Recommended Musik Lyrics View showing Art and Lyrics segmented toggle, bold active lyric line, and scrubber above track title" />
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+              <div class="visual-caption">Recommended iOS Lyrics View with segmented toggle and elevated timeline scrubber</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Exploration B -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="cs-split wide-text">
+            <div>
+              <span class="project-num">Exploration B · Toolbar Icon Pattern</span>
+              <h3>Minimal top-right lyrics icon in the player header</h3>
+              <p style="margin-top:12px;">
+                To test a quieter alternative, I placed a compact lyrics icon directly beside the existing queue icon in the top navigation bar — aligning cleanly with familiar media-player controls.
+              </p>
+              <div class="hairline-list" style="margin-top:20px;">
+                <div class="hairline-row">
+                  <span class="row-num emerald">Pro</span>
+                  <div>
+                    <h3>Lowest Visual Footprint</h3>
+                    <p>Blends seamlessly into existing header chrome with zero overlay over album art or lyrics.</p>
+                  </div>
+                </div>
+                <div class="hairline-row">
+                  <span class="row-num">Con</span>
+                  <div>
+                    <h3>Lower Discoverability &amp; Mode Clarity</h3>
+                    <p>Less noticeable for first-time users and harder to parse current Art vs. Lyrics state at a quick glance compared to the segmented pill toggle.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="visual-stage transparent-stage">
+              <button class="phone-zoom-btn" type="button" data-lightbox-src="assets/musik/musik_explore_icon.png" data-lightbox-title="Musik Exploration B — Top-Right Lyrics Icon" aria-label="Zoom Exploration B Toolbar Icon design">
+                <img src="assets/musik/musik_explore_icon.png" alt="Musik Exploration B showing a compact lyrics icon beside the queue icon in the top-right header" />
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+              <div class="visual-caption">Exploration B: quiet top-right toolbar icon adjacent to the playlist queue control</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Baseline -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="cs-split wide-text">
+            <div>
+              <span class="project-num">Baseline · Starting Point</span>
+              <h3>Original "Playing Now" player screen</h3>
+              <p style="margin-top:12px;">
+                The baseline experience centered on full-bleed album artwork with standard playback transport controls, queue access in the top-right corner, and the timeline scrubber stacked beneath the track title and artist name.
+              </p>
+              <div class="hairline-list" style="margin-top:20px;">
+                <div class="hairline-row">
+                  <span class="row-num">Gap 01</span>
+                  <div>
+                    <h3>No Synced Lyrics Surface</h3>
+                    <p>Listeners had no way to view lyrics for accessibility, sing-along rehearsal, or quick reference inside the player.</p>
+                  </div>
+                </div>
+                <div class="hairline-row">
+                  <span class="row-num">Gap 02</span>
+                  <div>
+                    <h3>Scrubber Separated from Viewport</h3>
+                    <p>With Track Title and Artist sitting between the main content viewport and timeline bar, scrubbing while reading lyrics required extra eye travel.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="visual-stage transparent-stage">
+              <button class="phone-zoom-btn" type="button" data-lightbox-src="assets/musik/musik_previous.png" data-lightbox-title="Musik Baseline — Original Playing Now Screen" aria-label="Zoom Baseline Playing Now screen">
+                <img src="assets/musik/musik_previous.png" alt="Baseline Musik Playing Now screen with album art, track title above timeline scrubber, and playback controls" />
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+              <div class="visual-caption">Baseline Playing Now screen prior to Lyrics View exploration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Screen Side-by-Side Comparison -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Side-by-Side Progression</span>
+            <h2>From baseline playback to recommended Lyrics View</h2>
+          </div>
+        </div>
+
+        <div class="evolution-grid">
+          <article class="evo-card">
+            <span class="project-num">01 · Baseline</span>
+            <img src="assets/musik/musik_previous.png" alt="Baseline Musik Playing Now screen" />
+            <h3>Album Art Only</h3>
+            <p>Clean playback chrome with track metadata above the scrubber, but no lyrics access for hearing support or follow-along listening.</p>
+          </article>
+
+          <article class="evo-card">
+            <span class="project-num">02 · Exploration B</span>
+            <img src="assets/musik/musik_explore_icon.png" alt="Musik Exploration B with top-right icon" />
+            <h3>Toolbar Icon Pattern</h3>
+            <p>Minimal visual noise matching existing header controls, traded off against lower discoverability for casual listeners.</p>
+          </article>
+
+          <article class="evo-card featured">
+            <span class="project-num emerald">03 · Recommended</span>
+            <img src="assets/musik/musik_explore_toggle.png" alt="Recommended Musik Lyrics View" />
+            <h3>Toggle + Elevated Scrubber</h3>
+            <p>Fade-aware Art/Lyrics toggle echoing play-button color blocking, Gestalt active-line emphasis, and scrubber placed directly below lyrics.</p>
+          </article>
+        </div>
+
+        <div class="next-study" style="margin-top:48px;">
+          <div>
+            <span class="eyebrow">Console UI &amp; Motion Study</span>
+            <h3>Resident Evil Outbreak — Console Menu &amp; HUD Modernization</h3>
+            <p>Real-time 2023 Adobe XD walkthrough and 5-screen before/after console UI breakdown.</p>
+          </div>
+          <a class="btn btn-primary" href="outbreak-ui.html">Watch &amp; Compare →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screen zoom viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <div class="lightbox-title"></div>
+        <div class="lightbox-controls">
+          <button class="btn btn-secondary" type="button" data-lb-prev aria-label="Previous screen">← Prev</button>
+          <button class="btn btn-secondary" type="button" data-lb-next aria-label="Next screen">Next →</button>
+          <button class="btn btn-primary" type="button" data-lb-close aria-label="Close zoom viewer">Close (Esc)</button>
+        </div>
+      </div>
+      <img class="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">Frederick (Rick) Watson · UX &amp; Product Designer</div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="yardsign.html">YardSign</a>
+        <a href="checkin.html">Check-In</a>
+        <a href="sf-jordan.html">SF × Jordan</a>
+        <a href="about.html">About</a>
+        <a href="mailto:frederickwatsonthird@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

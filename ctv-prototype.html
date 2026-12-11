@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArenaStream TV — 10-Foot CTV &amp; Send-to-Phone Prototype — Frederick (Rick) Watson</title>
+  <meta name="description" content="Interactive 10-foot Connected TV (CTV) Direct Response Send-to-Phone and L-Bar Shopping prototype built with HTML, CSS, and JavaScript by Frederick (Rick) Watson." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ctv-prototype.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill active">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow emerald">Interactive Prototype · Connected TV (10-Foot) &amp; Second-Screen Commerce</span>
+        <h1>ArenaStream TV — Direct-Response &amp; Send-to-Phone</h1>
+        <p class="hero-sub">
+          A live, keyboard- and D-pad-navigable 10-foot living-room prototype exploring how interactive ads and commerce can coexist with a live esports broadcast — pairing non-intrusive L-Bar shopping with instant second-screen phone handoff so viewers never pause the match or type on a TV remote.
+        </p>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Surface</div>
+            <div class="meta-v">10-Foot CTV + Companion Phone</div>
+          </div>
+          <div>
+            <div class="meta-k">Input Model</div>
+            <div class="meta-v">5-Way D-Pad &amp; Remote Focus</div>
+          </div>
+          <div>
+            <div class="meta-k">Ad Formats</div>
+            <div class="meta-v">Send-to-Phone &amp; L-Bar Shop</div>
+          </div>
+          <div>
+            <div class="meta-k">Execution</div>
+            <div class="meta-v">Vibe-Coded HTML / CSS / JS (2026)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Prototype Sandbox -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div>
+            <span class="eyebrow">Live Interactive Simulator</span>
+            <h2>Test the 5-way remote flow and companion-phone handoff</h2>
+            <p class="section-lead">Use the on-screen <strong>D-Pad Remote</strong>, your <strong>keyboard arrow keys + Enter / Esc</strong>, or click directly inside the TV to move between Ambient Watch, the Lower-Third Ad Cue, L-Bar Shopping, and Second-Screen Handoff.</p>
+          </div>
+        </div>
+
+        <!-- Prototype Controls & UX Inspector Bar -->
+        <div class="ctv-toolbar">
+          <div class="ctv-state-pills" role="group" aria-label="Jump to prototype state">
+            <span class="ctv-pill-label">Flow State:</span>
+            <button class="ctv-mode-btn" type="button" data-ctv-mode="ambient" aria-pressed="false">1. Ambient Watch</button>
+            <button class="ctv-mode-btn" type="button" data-ctv-mode="ad-cue" aria-pressed="true">2. Lower-Third Cue</button>
+            <button class="ctv-mode-btn" type="button" data-ctv-mode="rail" aria-pressed="false">3. L-Bar Shop Rail</button>
+            <button class="ctv-mode-btn" type="button" data-ctv-mode="handoff" aria-pressed="false">4. Send-to-Phone</button>
+          </div>
+
+          <div class="ctv-overlay-toggles">
+            <button id="toggleSafeZone" class="ctv-toggle-chip" type="button" aria-pressed="false">
+              <span class="dot"></span> 5% Safe Zone
+            </button>
+            <button id="toggleAnno" class="ctv-toggle-chip" type="button" aria-pressed="true">
+              <span class="dot"></span> UX Telemetry
+            </button>
+            <button id="toggleKbd" class="ctv-toggle-chip" type="button" aria-pressed="true">
+              <span class="dot"></span> Keyboard Remote
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Living-Room TV + Companion Phone Simulator -->
+        <div class="ctv-lab-grid">
+          <!-- Left: 10-Foot Connected TV -->
+          <div>
+            <div class="tv-shell">
+              <div id="tvScreen" class="tv-screen ad-cue-open" tabindex="0" aria-label="ArenaStream TV 10-foot interactive simulator">
+                <div class="tv-safe-zone" aria-hidden="true"></div>
+
+                <!-- Live Broadcast Viewport -->
+                <div id="tvStage" class="tv-stage">
+                  <div class="arena-grid-floor" aria-hidden="true"></div>
+
+                  <!-- Live Esports HUD -->
+                  <div class="broadcast-hud">
+                    <div class="fighter-hud p1">
+                      <div class="fighter-row">
+                        <span>RYU_MAIN</span>
+                        <span class="score">2</span>
+                      </div>
+                      <div class="hp-track"><div id="hpP1" class="hp-fill p1"></div></div>
+                    </div>
+
+                    <div class="match-clock">
+                      <span class="live-pill">LIVE</span>
+                      <span id="matchClock" class="clock-val">74</span>
+                    </div>
+
+                    <div class="fighter-hud p2">
+                      <div class="fighter-row">
+                        <span class="score">2</span>
+                        <span>CHUN_PRO</span>
+                      </div>
+                      <div class="hp-track"><div id="hpP2" class="hp-fill p2"></div></div>
+                    </div>
+                  </div>
+
+                  <!-- Center Arena Graphic -->
+                  <div class="arena-centerpiece">
+                    <div class="arena-energy-ring" aria-hidden="true"></div>
+                    <span class="arena-badge">ArenaStream Grand Finals · Game 5</span>
+                    <div class="arena-matchup">RYU_MAIN vs. CHUN_PRO</div>
+                    <div class="arena-sub">4K60 Living-Room Broadcast · Continuous Playback</div>
+                  </div>
+
+                  <div class="paused-badge">❚❚ STREAM PAUSED</div>
+
+                  <!-- Live Closed Captions -->
+                  <div id="tvCaptions" class="tv-captions" aria-live="polite">
+                    Commentator: "Game 5, final round — both players holding full Super meter!"
+                  </div>
+
+                  <!-- Non-Intrusive Handoff Toast -->
+                  <div id="tvToast" class="tv-toast" role="status" aria-live="polite">
+                    <span>✓</span>
+                    <span id="tvToastText">Sent to Companion Phone</span>
+                  </div>
+
+                  <!-- State 2: Non-Intrusive Lower-Third Direct Response Ad Cue -->
+                  <div class="ad-cue-card" role="region" aria-label="Sponsored Direct Response Offer">
+                    <div class="ad-cue-left">
+                      <img class="ad-thumb" src="assets/sf-jordan/sf1_ryu_concept.png" alt="Street Fighter x Jordan Tournament Capsule thumbnail" />
+                      <div style="min-width:0;">
+                        <div class="ad-badge-row">
+                          <span class="ad-badge-pill">Sponsored</span>
+                          <span>Tournament Collab Drop · Zero Interruption</span>
+                        </div>
+                        <div class="ad-cue-title">SF × Jordan Limited Capsule &amp; Finals Pass</div>
+                        <div class="ad-cue-sub">Send straight to your phone — keep watching full-screen</div>
+                      </div>
+                    </div>
+                    <div class="ad-cue-actions">
+                      <button id="btnAdSend" class="tv-btn primary tv-focusable" type="button">Send to Phone</button>
+                      <button id="btnAdBrowse" class="tv-btn tv-focusable" type="button">Browse Drop</button>
+                      <button id="btnAdDismiss" class="tv-btn ghost tv-focusable" type="button">Dismiss</button>
+                    </div>
+                  </div>
+
+                  <!-- State 1: Ambient Watch Player Transport Bar -->
+                  <div class="tv-transport" role="region" aria-label="TV Player Controls">
+                    <div class="tv-transport-group">
+                      <button id="btnPlayPause" class="tv-btn ghost tv-focusable" type="button">❚❚ Pause</button>
+                      <button id="btnCaptions" class="tv-btn ghost tv-focusable" type="button">CC: ON</button>
+                      <button id="btnTriggerAd" class="tv-btn primary tv-focusable" type="button">Preview Ad Cue</button>
+                    </div>
+                    <span class="tv-meta-tag">4K60 · HDR · 0% Ad Footprint</span>
+                  </div>
+                </div>
+
+                <!-- State 3: L-Bar Interactive Shop Rail (29% Right Panel) -->
+                <aside class="tv-shop-rail" aria-label="Interactive L-Bar Shop Rail">
+                  <div class="rail-head">
+                    <div>
+                      <div class="rail-title">Tournament Drop</div>
+                      <div class="rail-sub">Press OK to send to phone</div>
+                    </div>
+                    <button id="railClose" class="tv-btn ghost tv-focusable" type="button" style="padding:4px 8px;font-size:0.7rem;">✕ Back</button>
+                  </div>
+
+                  <div class="rail-cards">
+                    <button id="railRyu" class="rail-card tv-focusable" type="button">
+                      <img src="assets/sf-jordan/sf1_ryu_concept.png" alt="Jordan I Ryu" />
+                      <div>
+                        <div class="rail-card-name">Jordan I · "Ryu"</div>
+                        <div class="rail-card-price">$185 · Send to Phone</div>
+                      </div>
+                    </button>
+
+                    <button id="railChunli" class="rail-card tv-focusable" type="button">
+                      <img src="assets/sf-jordan/sf2_chun-li_concept.png" alt="Jordan II Chun-Li" />
+                      <div>
+                        <div class="rail-card-name">Jordan II · "Chun-Li"</div>
+                        <div class="rail-card-price">$195 · Send to Phone</div>
+                      </div>
+                    </button>
+
+                    <button id="railLuke" class="rail-card tv-focusable" type="button">
+                      <img src="assets/sf-jordan/sf6_luke_concept.png" alt="Jordan VI Luke" />
+                      <div>
+                        <div class="rail-card-name">Jordan VI · "Luke"</div>
+                        <div class="rail-card-price">$210 · Send to Phone</div>
+                      </div>
+                    </button>
+
+                    <button id="railVip" class="rail-card tv-focusable" type="button">
+                      <div class="rail-card-badge">VIP<br/>PASS</div>
+                      <div>
+                        <div class="rail-card-name">Finals Arena Pass</div>
+                        <div class="rail-card-price">$89 · Express QR</div>
+                      </div>
+                    </button>
+                  </div>
+
+                  <div class="rail-hint">
+                    <span>▲▼ Select</span>
+                    <span>OK Send</span>
+                    <span>ESC Close</span>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Live UX Telemetry Strip -->
+              <div id="uxAnnoBar" class="ux-anno-bar visible">
+                <div class="anno-chip">
+                  <div class="anno-k">Live Video Viewport</div>
+                  <div id="annoViewport" class="anno-v emerald">91% Video Visible</div>
+                </div>
+                <div class="anno-chip">
+                  <div class="anno-k">Perceived Ad Load</div>
+                  <div id="annoAdLoad" class="anno-v sky">Low (1-click dismiss)</div>
+                </div>
+                <div class="anno-chip">
+                  <div class="anno-k">UX Trade-Off Goal</div>
+                  <div id="annoGoal" class="anno-v">Capture intent without hijack</div>
+                </div>
+              </div>
+
+              <div class="tv-telemetry">
+                <span>Active TV Focus: <strong id="focusReadout">Ad Cue · Send to Phone</strong></span>
+                <span>Last Input: <strong id="inputReadout">Initial State</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Synchronized Companion Phone + 5-Way TV Remote -->
+          <div class="companion-stack">
+            <!-- Paired Companion Phone -->
+            <div class="phone-device" aria-label="Paired companion smartphone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span class="phone-paired">Paired to Living Room TV</span>
+                  <span>9:41</span>
+                </div>
+
+                <!-- Idle State -->
+                <div id="phoneIdle" class="phone-idle-box">
+                  <h4>Companion Screen Ready</h4>
+                  <p>Select <strong>Send to Phone</strong> or pick any item from the TV's <strong>L-Bar Shop Rail</strong> to watch instant second-screen handoff happen live.</p>
+                </div>
+
+                <!-- Active Handoff Drawer -->
+                <div id="phoneHandoff" class="phone-handoff-card">
+                  <span class="phone-notif-pill">● Handoff Received from TV</span>
+                  <img id="phoneItemImg" class="phone-item-media" src="assets/sf-jordan/sf1_ryu_concept.png" alt="Selected drop item" />
+                  <div id="phoneItemBanner" class="phone-item-banner" style="display:none;">
+                    <span style="font-size:0.72rem;letter-spacing:0.08em;">ARENASTREAM FINALS</span>
+                    <span style="font-size:1.1rem;">VIP ARENA PASS</span>
+                  </div>
+                  <div>
+                    <h4 id="phoneItemTitle" style="font-size:0.94rem;">Street Fighter × Jordan I "Ryu"</h4>
+                    <div id="phoneItemPrice" style="font-size:0.78rem;color:var(--emerald);font-weight:600;margin-top:2px;">$185 · Limited Drop</div>
+                    <p id="phoneItemDesc" style="font-size:0.76rem;color:var(--muted);margin-top:4px;"></p>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.7rem;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.05em;">Select Option on Phone</div>
+                    <div id="phoneSizeRow" class="size-row"></div>
+                  </div>
+
+                  <div style="display:flex;gap:8px;">
+                    <button id="phoneCheckoutBtn" class="btn btn-emerald" type="button" style="flex:1;padding:9px 10px;font-size:0.78rem;">1-Tap Express Pay</button>
+                    <button id="phoneSaveBtn" class="btn btn-secondary" type="button" style="padding:9px 10px;font-size:0.78rem;">Save</button>
+                  </div>
+                  <div id="phoneCheckoutMsg" class="phone-checkout-msg" role="status"></div>
+                </div>
+
+                <div style="font-size:0.7rem;color:var(--muted);text-align:center;border-top:1px solid var(--border-subtle);padding-top:8px;">
+                  Zero TV typing · Shared living room stays uninterrupted
+                </div>
+              </div>
+            </div>
+
+            <!-- Clickable 5-Way D-Pad Remote -->
+            <div class="remote-card">
+              <div class="remote-header">
+                <h4>5-Way TV Remote</h4>
+                <span style="font-size:0.72rem;color:var(--accent);font-weight:600;">D-Pad Engine</span>
+              </div>
+              <div class="remote-grid" role="group" aria-label="TV Remote Directional Pad">
+                <span></span>
+                <button class="remote-btn" type="button" data-remote-dir="up" aria-label="Remote Up">▲</button>
+                <span></span>
+                <button class="remote-btn" type="button" data-remote-dir="left" aria-label="Remote Left">◄</button>
+                <button class="remote-btn ok" type="button" data-remote-dir="ok" aria-label="Remote Select OK">OK</button>
+                <button class="remote-btn" type="button" data-remote-dir="right" aria-label="Remote Right">►</button>
+                <span></span>
+                <button class="remote-btn" type="button" data-remote-dir="down" aria-label="Remote Down">▼</button>
+                <span></span>
+              </div>
+              <div class="remote-sub-row">
+                <button class="remote-btn" type="button" data-remote-dir="back">← Back (Esc)</button>
+              </div>
+              <div class="remote-kbd-note">Tip: Arrow keys + Enter / Esc also drive the TV focus ring.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Sided Marketplace Alignment -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">Complex Ecosystem Strategy</span>
+            <h2>Harmonizing a three-sided living-room marketplace</h2>
+            <p class="section-lead">Living-room monetization fails whenever one side wins at the expense of the others. Every interaction in this prototype balances viewer sentiment, broadcast integrity, and advertiser conversion.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ecosystem Stakeholder</th>
+                <th>Core Tension on Connected TV</th>
+                <th>Design Decision in Prototype</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Viewers (Shared Couch)</strong></td>
+                <td>Full-screen ad takeovers interrupt live tension; typing emails or credit cards with a TV remote causes immediate drop-off.</td>
+                <td>Lightweight lower-third cue with <strong>1-press Dismiss</strong> + instant <strong>Send-to-Phone</strong> handoff that returns the TV to 100% playback immediately.</td>
+              </tr>
+              <tr>
+                <td><strong>Creators &amp; Broadcasters</strong></td>
+                <td>Intrusive overlays block HUD scoreboards, obscure action, or hijack live commentary audio during peak moments.</td>
+                <td><strong>L-Bar squeeze keeps 70% of the live match continuously visible</strong> with zero audio interruption and HUD-aware safe margins.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Advertisers &amp; Commerce</strong></td>
+                <td>Passive CTV impressions suffer high attribution friction because viewers forget to search for the product after the stream.</td>
+                <td>Captures peak live-event impulse with <strong>1-click remote selection</strong>, landing the exact item + size picker directly on the viewer's mobile checkout surface.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ten-Foot Craft & Design System Decisions -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Ten-Foot Craft &amp; Scalable Patterns</span>
+            <h2>Interaction architecture built for living-room constraints</h2>
+          </div>
+        </div>
+
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <span class="row-num">01</span>
+            <div>
+              <h3>Deterministic 5-Way D-Pad Focus Graph</h3>
+              <p>Eliminated ambiguous focus jumps by mapping explicit directional transitions (<code>up / down / left / right / back</code>) per UI state, paired with a high-contrast 3px sky-blue focus halo and 1.04× spatial lift legible from ten feet across a darkened living room.</p>
+            </div>
+          </div>
+          <div class="hairline-row">
+            <span class="row-num emerald">02</span>
+            <div>
+              <h3>Broadcast Overscan Safe Zone (5%) &amp; Caption Clearance</h3>
+              <p>All persistent HUD elements, ad cues, and handoff toasts remain strictly inside a 5% TV overscan margin (inspectable via the live toggle above). Closed captions dynamically elevate whenever the lower-third cue enters so accessible subtitles are never occluded.</p>
+            </div>
+          </div>
+          <div class="hairline-row">
+            <span class="row-num">03</span>
+            <div>
+              <h3>Perceived Ad-Load Discipline</h3>
+              <p>Defaults to a low-footprint lower-third prompt (~9% coverage) rather than auto-expanding the L-Bar rail. Viewers opt in to expand commerce or dismiss in one click with cooldown feedback — protecting long-term viewer trust and session watch time.</p>
+            </div>
+          </div>
+          <div class="hairline-row">
+            <span class="row-num emerald">04</span>
+            <div>
+              <h3>Reusable Component System &amp; Motion Restraint</h3>
+              <p>Built on tokenized Midnight Slate surfaces, shared focus primitives, smooth <code>cubic-bezier(0.22, 1, 0.36, 1)</code> L-Bar grid transitions, and full <code>prefers-reduced-motion</code> compliance so the pattern scales cleanly across live sports, gaming, and entertainment surfaces.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-study" style="margin-top:48px;">
+          <div>
+            <span class="eyebrow">Case Study 01</span>
+            <h3>YardSign — Equitable Local Community Platform</h3>
+            <p>Multi-platform responsive architecture across desktop, tablet, and mobile validated with 10 remote participants.</p>
+          </div>
+          <a class="btn btn-primary" href="yardsign.html">Read YardSign Case Study →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">Frederick (Rick) Watson · UX &amp; Product Designer</div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="yardsign.html">YardSign</a>
+        <a href="checkin.html">Check-In</a>
+        <a href="sf-jordan.html">SF × Jordan</a>
+        <a href="musik-lyrics.html">Musik</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="ctv-prototype.js"></script>
+</body>
+</html>
