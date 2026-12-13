@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resident Evil Outbreak — 10-Foot Console UI Concept — Frederick (Rick) Watson</title>
-  <meta name="description" content="Real-time 10-foot console menu flow and co-op inventory HUD modernization for a hypothetical Resident Evil Outbreak remake, built in Adobe XD by Frederick (Rick) Watson." />
+  <title>Resident Evil Outbreak — Video Game UI &amp; Interactive Console Prototype — Frederick (Rick) Watson</title>
+  <meta name="description" content="Playable 10-foot video game UI and real-time co-op HUD prototype for a Resident Evil Outbreak remake — evolved from a 2023 Adobe XD concept into a live browser build with Gamepad API support by Frederick (Rick) Watson." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="outbreak-demo.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -41,41 +42,248 @@
     <section class="cs-hero">
       <div class="container">
         <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
-        <span class="eyebrow">Console UI &amp; Motion Study · 10-Foot Living-Room Experience</span>
-        <h1>Resident Evil Outbreak — Console Menu &amp; HUD Modernization</h1>
+        <span class="eyebrow">Video Game UI · Interactive 10-Foot Console Prototype</span>
+        <h1>Resident Evil Outbreak — Video Game UI &amp; Co-Op HUD</h1>
         <p class="hero-sub">
-          A personal 2023 interactive Adobe XD concept re-architecting the 2003 PS2 survival-horror classic through the design language of Capcom's modern Resident Evil remakes — replacing cramped, unwieldy legacy menus with a controller-first 16:9 hierarchy, real-time transition motion, and a non-blocking online co-op inventory HUD.
+          An end-to-end 10-foot video game UI modernization of the 2003 PS2 survival-horror classic — evolved from a 2023 Adobe XD motion concept into a <strong>live, playable browser prototype</strong> featuring native Xbox/PlayStation controller support (Gamepad API), RE-Engine distressed typography and prompt glyphs, 8 survivor loadouts, 10 atmospheric scenarios, and a non-blocking real-time co-op inventory, blueprint map, and files HUD.
         </p>
 
         <div class="cs-meta-grid">
           <div>
-            <div class="meta-k">Surface</div>
-            <div class="meta-v">10-Foot Gaming Console / TV</div>
+            <div class="meta-k">Discipline</div>
+            <div class="meta-v">Video Game UI · 10-Foot Console</div>
           </div>
           <div>
             <div class="meta-k">Scope</div>
-            <div class="meta-v">5-Screen Flow + Motion Demo</div>
+            <div class="meta-v">Playable 5-Screen Flow + Co-Op HUD</div>
           </div>
           <div>
             <div class="meta-k">Tooling</div>
-            <div class="meta-v">Adobe XD (Real-Time Prototype)</div>
+            <div class="meta-v">HTML/CSS/JS · Gamepad API · Adobe XD</div>
           </div>
           <div>
-            <div class="meta-k">Year</div>
-            <div class="meta-v">2023 (Personal Exploration)</div>
+            <div class="meta-k">Evolution</div>
+            <div class="meta-v">2023 XD Concept → 2026 Playable Build</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Playable 10-Foot Console Menu & Co-Op HUD Prototype -->
+    <section class="ob-stage-section" id="outbreak-demo-root" aria-label="Interactive Resident Evil Outbreak Console UI Demo">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow emerald">Live Playable Video Game UI Prototype</span>
+            <h2>Play the 5-screen console flow &amp; real-time Co-Op HUD</h2>
+            <p class="section-lead">Navigate with <strong>Arrow keys / WASD + Enter / Esc</strong>, mouse clicks, or a plugged-in <strong>Xbox / PlayStation controller</strong>. Switch across all 8 survivors, browse all 10 scenarios across File #1 &amp; File #2, combine or hand off items in real time, and toggle <strong>2026 WCAG Craft</strong> to compare 10-foot accessibility upgrades live.</p>
+          </div>
+        </div>
+
+        <!-- UX Inspector & Step-Jump Toolbar -->
+        <div class="ob-toolbar">
+          <div class="ob-step-pills" role="group" aria-label="Jump to console flow screen">
+            <button type="button" class="ob-step-pill active" data-jump="startup">01 · Start-Up</button>
+            <button type="button" class="ob-step-pill" data-jump="mainmenu">02 · Main Menu</button>
+            <button type="button" class="ob-step-pill" data-jump="character">03 · Characters</button>
+            <button type="button" class="ob-step-pill" data-jump="scenario">04 · Scenarios</button>
+            <button type="button" class="ob-step-pill" data-jump="hud">05 · Co-Op HUD</button>
+          </div>
+          <div class="ob-tools-right">
+            <span class="ob-gamepad-badge" id="ob-gamepad-badge">
+              <span class="ob-gamepad-dot" aria-hidden="true"></span>
+              <span id="ob-gamepad-label">Gamepad Ready</span>
+            </span>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-wcag" aria-pressed="false" title="Toggle 2026 10-foot WCAG contrast scrim &amp; type upgrades">2026 WCAG Craft</button>
+            <button type="button" class="ob-toggle-btn is-sky" id="ob-btn-safezone" aria-pressed="false" title="Show 5% TV overscan title-safe bounds">5% Safe Zone</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-prompts">Prompts: Xbox (A/B)</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-sfx" aria-pressed="true">SFX: On</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-fullscreen" title="Open console prototype fullscreen">Fullscreen ⛶</button>
+          </div>
+        </div>
+
+        <!-- 16:9 Console Stage -->
+        <div class="ob-viewport-shell" id="ob-viewport-shell">
+          <div class="ob-console-stage" id="ob-stage" tabindex="0" aria-label="Resident Evil Outbreak 10-Foot Console Prototype Stage">
+            <!-- Real CDC Bio-Cell Photo Backdrop (with canvas fallback) -->
+            <div class="ob-bio-photo" id="ob-bio-photo" aria-hidden="true"></div>
+            <canvas class="ob-bio-canvas" id="ob-bio-canvas" aria-hidden="true"></canvas>
+
+            <!-- Screen 1: Start-Up -->
+            <div class="ob-screen ob-startup active" data-screen="startup">
+              <div class="ob-logo-lockup">
+                <svg class="ob-logo-svg" viewBox="0 0 920 285" role="img" aria-label="Resident Evil Outbreak" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <!-- Authentic RE2 / RE3 Remake solid-ink + chipped-paint distress filter -->
+                    <filter id="ob-re-distress" x="-6%" y="-10%" width="112%" height="124%" color-interpolation-filters="sRGB">
+                      <!-- Subtle rough stencil edge -->
+                      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.05" numOctaves="3" seed="11" result="edgeNoise" />
+                      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.25" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+                      <!-- Crisp chipped-paint speckles (~88% solid ink, ~12% sharp weathered cutouts) -->
+                      <feTurbulence type="fractalNoise" baseFrequency="0.065 0.095" numOctaves="5" seed="29" result="grunge" />
+                      <feColorMatrix in="grunge" type="matrix"
+                        values="0 0 0 0 1
+                                0 0 0 0 1
+                                0 0 0 0 1
+                                8.5 0 0 0 -2.15" result="grungeMask" />
+                      <feComposite in="roughened" in2="grungeMask" operator="in" result="distressed" />
+                      <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#000000" flood-opacity="0.88" />
+                    </filter>
+                  </defs>
+
+                  <g filter="url(#ob-re-distress)">
+                    <!-- Main Title: RESIDENT EVIL (tight, tall RE2/RE3 Remake continuity) -->
+                    <text x="460" y="144" text-anchor="middle" class="ob-svg-re-main">
+                      <tspan class="ob-svg-red">R</tspan><tspan class="ob-svg-white">ESIDENT </tspan><tspan class="ob-svg-red">E</tspan><tspan class="ob-svg-white">VIL</tspan>
+                    </text>
+
+                    <!-- Subtitle: OUTBREAK — clean boxless lockup matching RE2/RE3 typeface & red RE -->
+                    <text x="460" y="246" text-anchor="middle" class="ob-svg-re-sub">
+                      <tspan class="ob-svg-white">OUTB</tspan><tspan class="ob-svg-red">RE</tspan><tspan class="ob-svg-white">AK</tspan>
+                    </text>
+                  </g>
+                </svg>
+              </div>
+              <div class="ob-startup-prompt" id="ob-startup-prompt">START GAME</div>
+              <div class="ob-startup-footnote">NON-COMMERCIAL FAN UI STUDY · INTERACTIVE 10-FOOT CONSOLE PROTOTYPE</div>
+            </div>
+
+            <!-- Screen 2: Main Menu -->
+            <div class="ob-screen ob-main-menu" data-screen="mainmenu">
+              <div>
+                <div class="ob-menu-heading">Main Menu</div>
+                <div class="ob-menu-list" id="ob-main-menu-list"></div>
+              </div>
+              <div class="ob-menu-status-card">
+                <div class="ob-menu-status-k" id="ob-menu-status-k">Start Game</div>
+                <div class="ob-menu-status-v" id="ob-menu-status-v">Launch an online co-op lobby or solo survival session across File #1 &amp; File #2.</div>
+              </div>
+              <div class="ob-footer-prompts" id="ob-mainmenu-footer"></div>
+            </div>
+
+            <!-- Screen 3: Character Select -->
+            <div class="ob-screen ob-character" data-screen="character">
+              <div class="ob-char-col-left">
+                <div class="ob-menu-heading">Character</div>
+                <div class="ob-roster-list" id="ob-char-roster"></div>
+              </div>
+              <div class="ob-char-col-mid">
+                <div class="ob-char-heading-row">
+                  <span class="ob-char-name" id="ob-char-name">Kevin Ryman</span>
+                  <span class="ob-char-occupation" id="ob-char-role">R.P.D. Police Officer</span>
+                </div>
+                <p class="ob-char-bio" id="ob-char-bio"></p>
+                <div class="ob-char-abilities" id="ob-char-abilities"></div>
+                <div class="ob-char-slot-preview" id="ob-char-slots-preview"></div>
+              </div>
+              <div class="ob-char-portrait-stage" id="ob-char-portrait-stage"></div>
+              <div class="ob-footer-prompts ob-char-footer" id="ob-char-footer"></div>
+            </div>
+
+            <!-- Screen 4: Scenario Select -->
+            <div class="ob-screen ob-scenario" data-screen="scenario">
+              <div class="ob-scenario-bg-wrap" id="ob-scenario-bg-wrap"></div>
+              <div class="ob-mode-corner" id="ob-sc-mode-corner"></div>
+              <div class="ob-scenario-left">
+                <div class="ob-menu-heading">Scenario</div>
+                <div class="ob-scenario-list" id="ob-scenario-list"></div>
+              </div>
+              <div class="ob-scenario-right">
+                <span class="ob-placeholder-chip" id="ob-scenario-asset-chip" style="position:static;">Scene Slot · Drop js_bar.jpg</span>
+                <div class="ob-scenario-detail-box">
+                  <div class="ob-scenario-meta-row">
+                    <div class="ob-scenario-title" id="ob-scenario-title">Outbreak</div>
+                    <div class="ob-scenario-date" id="ob-scenario-date">September 24, 1998</div>
+                  </div>
+                  <p class="ob-scenario-blurb" id="ob-scenario-blurb"></p>
+                </div>
+              </div>
+              <div class="ob-footer-prompts ob-scenario-footer" id="ob-scenario-footer"></div>
+            </div>
+
+            <!-- Screen 5: Live Real-Time Co-Op Inventory HUD -->
+            <div class="ob-screen ob-hud" data-screen="hud">
+              <div class="ob-hud-world">
+                <div class="ob-hud-world-inner" id="ob-hud-world-inner"></div>
+                <div class="ob-hud-flashlight"></div>
+              </div>
+
+              <div class="ob-hud-topbar">
+                <div class="ob-hud-chapter" id="ob-hud-chapter">Outbreak (Chapter 1)</div>
+                <div class="ob-hud-tabs" id="ob-hud-tabs"></div>
+                <div class="ob-hud-playtime" id="ob-hud-playtime">PLAY TIME  00:42:40</div>
+              </div>
+
+              <div class="ob-hud-body" id="ob-hud-body"></div>
+
+              <div class="ob-hud-bottom">
+                <div class="ob-footer-prompts" id="ob-hud-footer"></div>
+              </div>
+
+              <!-- Stylized Off-Scale Corner-Cropped Viral Infection Gauge (Concept-Matched) -->
+              <div class="ob-hud-vitals" id="ob-hud-vitals">
+                <div class="ob-virus-readout-wrap" id="ob-virus-readout-wrap">
+                  <div class="ob-virus-pct" id="ob-virus-pct">34.2%</div>
+                  <div class="ob-virus-connector" id="ob-virus-connector" aria-hidden="true"></div>
+                </div>
+                <button type="button" class="ob-virus-dish" id="ob-virus-gauge" title="Live viral infection gauge — click to preview Low / Mid / High bacterial growth" aria-label="Viral infection gauge">
+                  <span class="ob-virus-layer is-low" id="ob-virus-layer-low" aria-hidden="true"></span>
+                  <span class="ob-virus-layer is-mid" id="ob-virus-layer-mid" aria-hidden="true"></span>
+                  <span class="ob-virus-layer is-high" id="ob-virus-layer-high" aria-hidden="true"></span>
+                  <canvas class="ob-virus-bacteria-canvas" id="ob-virus-bacteria-canvas" aria-hidden="true"></canvas>
+                  <span class="ob-virus-sheen" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Settings Modal -->
+            <div class="ob-modal-overlay" id="ob-settings-modal" role="dialog" aria-modal="true" aria-label="Console UI Settings">
+              <div class="ob-modal-box">
+                <div class="ob-menu-status-k">10-Foot Console Settings</div>
+                <h3 style="margin:0 0 12px;color:#fff;font-size:1.15rem;">Accessibility &amp; Input</h3>
+                <div class="ob-modal-row">
+                  <span>Use the toolbar above to toggle <strong>2026 WCAG Craft</strong>, <strong>5% Title-Safe Bounds</strong>, <strong>Prompt Icons</strong>, and <strong>UI SFX</strong> live on any screen.</span>
+                </div>
+                <div class="ob-modal-row" style="border-bottom:none;justify-content:flex-end;padding-top:14px;">
+                  <button type="button" class="ob-act-btn primary" id="ob-close-settings">Close Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5% TV Overscan Safe-Zone Overlay -->
+            <div class="ob-safezone" aria-hidden="true">
+              <span class="ob-safezone-label">5% TV Title-Safe Bounds</span>
+            </div>
+
+            <div class="ob-vignette" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="ob-controls-legend">
+          <div>
+            <strong>Controls:</strong>
+            <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> Navigate ·
+            <kbd>Enter</kbd> Confirm ·
+            <kbd>Esc</kbd> Return ·
+            <kbd>Q</kbd>/<kbd>E</kbd> Map/Files (<code>LB/RB</code>) ·
+            <kbd>C</kbd> Combine (<code>X</code>) ·
+            <kbd>P</kbd> Pass (<code>Y</code>)
+          </div>
+          <div>
+            <strong>Try in HUD:</strong> Combine <em>Green + Red Herb</em>, reload <em>Handgun + Ammo</em>, or <em>Pass</em> an item to P2–P4.
           </div>
         </div>
       </div>
     </section>
 
     <!-- Embedded YouTube Real-Time Motion Walkthrough -->
-    <section class="section">
+    <section class="section section-border">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow emerald">Real-Time Interactive Walkthrough</span>
-            <h2>Motion choreography across the console menu flow</h2>
-            <p class="section-lead">Recorded live from the interactive Adobe XD prototype — demonstrating screen transitions, inline sub-menu expansion, 4-player lobby states, and atmospheric pacing.</p>
+            <span class="eyebrow emerald">Design Origin · Original 2023 Adobe XD Walkthrough</span>
+            <h2>Where the concept started: motion choreography in Adobe XD</h2>
+            <p class="section-lead">Recorded live from the original 2023 Adobe XD prototype that served as the blueprint for the playable HTML/CSS/JS build above — establishing screen transitions, inline sub-menu expansion, and atmospheric pacing.</p>
           </div>
           <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=QFwL-yvVxuI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
         </div>
@@ -225,13 +433,13 @@
       </div>
     </section>
 
-    <!-- Retrospective Craft Critique -->
+    <!-- 2026 Playable Build Craft & Accessibility Evolution -->
     <section class="section section-border">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow emerald">2026 Craft Retrospective</span>
-            <h2>What I would refine today with a sharper 10-foot WCAG lens</h2>
+            <span class="eyebrow emerald">2023 XD Concept → 2026 Playable Build</span>
+            <h2>Video game UI systems &amp; 10-foot WCAG upgrades shipped in the live demo</h2>
           </div>
         </div>
 
@@ -239,15 +447,15 @@
           <div class="hairline-row">
             <span class="row-num emerald">01</span>
             <div>
-              <h3>Directional Gradient Scrim Behind Scenario Flavor Text</h3>
-              <p>On the Scenario Select and Loading screens, the bottom-right flavor blurb (<em>"It was a typical night at J's bar..."</em>) sits directly over bright bar lighting. Adding a soft dark bottom-right gradient scrim would guarantee WCAG AA+ legibility across every chapter backdrop without sacrificing atmospheric art.</p>
+              <h3>Directional Scrims &amp; Smoked Prompt Containers for 10-Foot Readability</h3>
+              <p>In the 2023 XD draft, scenario flavor text and footer prompts sat directly over bright bar lighting and detailed portraits. In the 2026 playable build, every controller prompt bar and session mode indicator sits inside a subtle smoked-obsidian container for reliable contrast, and toggling <strong>2026 WCAG Craft</strong> adds a directional gradient scrim, high-contrast focus edge, and bumped 10-foot typography live.</p>
             </div>
           </div>
           <div class="hairline-row">
             <span class="row-num">02</span>
             <div>
-              <h3>Larger 10-Foot Body Copy &amp; Stronger Focus Contrast</h3>
-              <p>Character bios, unique ability lines, and footer controller prompts (<code>A Next / B Return</code>) look sleek on a desktop monitor but run small from ten feet on a living-room TV. Today I would bump secondary copy to ≥18–20pt equivalent and pair the crimson highlight bar with a crisp high-contrast edge indicator for color-blind accessibility.</p>
+              <h3>Co-Op Health ECG Outlines, Blueprint Map &amp; Living Viral Dish</h3>
+              <p>Adapted Capcom's signature green/amber/crimson ECG heartbeat monitor directly onto each squadmate's container outline so co-op health states read at a glance without pausing. Paired with a multi-floor <code>2F/1F</code> search-state blueprint map, a stacked-paper dossier Files reader, weapon-scoped ammo inspection, and a stationary corner-cropped viral dish with live canvas-rendered bacterial colony growth.</p>
             </div>
           </div>
         </div>
@@ -292,5 +500,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="outbreak-demo.js"></script>
 </body>
 </html>
