@@ -1,0 +1,1442 @@
+/* ==========================================================================
+   YardSign 2026 — Material Design 3 Expressive System & Interactive Flow
+   Warm Sunlit Paper & Civic Forest tonal roles (--md-sys-color-*), Fraunces
+   expressive display typography paired with DM Sans, editorial card art,
+   authentic M3 component geometry, 3D flippable postcard + USPS ink stamp,
+   and spring-animated privacy pin-drop on the Bexley neighborhood map.
+   ========================================================================== */
+
+.ys-stage-section {
+  padding: 24px 0 64px;
+}
+
+/* Material Design 3 Expressive Tokens (Seeded from Civic Forest #1B4D3E) */
+.ys-app {
+  /* M3 Primary — Deep Civic Forest (AAA 9.7:1 on warm cream) */
+  --md-sys-color-primary: #1b4d3e;
+  --md-sys-color-on-primary: #fffdf9;
+  --md-sys-color-primary-container: #cde8dc;
+  --md-sys-color-on-primary-container: #08261d;
+
+  /* M3 Secondary — Eucalyptus Tonal Navigation & Filter Selection */
+  --md-sys-color-secondary: #516358;
+  --md-sys-color-secondary-container: #dfe9df;
+  --md-sys-color-on-secondary-container: #13251c;
+
+  /* M3 Tertiary — Bexley Brick / Terracotta Accent (AA 5.1:1 on cream) */
+  --md-sys-color-tertiary: #b44c2e;
+  --md-sys-color-on-tertiary: #fffdf9;
+  --md-sys-color-tertiary-container: #fce1d7;
+  --md-sys-color-on-tertiary-container: #451506;
+
+  /* Semantic Sunlit Marigold Accent (AA 5.4:1) */
+  --md-sys-color-event: #9a5800;
+  --md-sys-color-event-container: #fdefd0;
+  --md-sys-color-on-event-container: #3d2100;
+
+  /* M3 Warm Paper Tonal Surface Progression */
+  --md-sys-color-surface: #faf7f2;
+  --md-sys-color-surface-container-lowest: #fffdf9;
+  --md-sys-color-surface-container-low: #f4efe6;
+  --md-sys-color-surface-container: #ede6da;
+  --md-sys-color-surface-container-high: #e4dbcc;
+
+  /* M3 On-Surface & Warm Outlines */
+  --md-sys-color-on-surface: #1b211c;
+  --md-sys-color-on-surface-variant: #4c534d;
+  --md-sys-color-outline: #797f77;
+  --md-sys-color-outline-variant: #d5cdbf;
+
+  /* M3 Shape Scale */
+  --md-sys-shape-small: 8px;
+  --md-sys-shape-medium: 12px;
+  --md-sys-shape-large: 16px;
+  --md-sys-shape-extra-large: 28px;
+  --md-sys-shape-full: 9999px;
+
+  /* M3 Elevation Levels (Warm Charcoal Shadow) */
+  --md-sys-elevation-1: 0 1px 2px rgba(27, 33, 28, 0.08), 0 1px 3px 1px rgba(27, 33, 28, 0.05);
+  --md-sys-elevation-2: 0 4px 12px 1px rgba(27, 33, 28, 0.09), 0 1px 3px rgba(27, 33, 28, 0.07);
+  --md-sys-elevation-3: 0 10px 28px 4px rgba(27, 33, 28, 0.16), 0 2px 6px rgba(27, 33, 28, 0.1);
+
+  --ys-font-display: 'Fraunces', Georgia, serif;
+  --ys-font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --ys-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--ys-font-ui);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Portfolio Toolbar above Prototype Stage */
+.ys-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.ys-device-pills,
+.ys-flow-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ys-tool-pill {
+  appearance: none;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.ys-tool-pill:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.ys-tool-pill.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.8);
+  color: #ffffff;
+}
+
+.ys-tool-pill.is-emerald.active,
+.ys-tool-pill.is-emerald[aria-pressed="true"] {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.8);
+  color: #a7f3d0;
+}
+
+/* Outer Dark Showcase Frame holding the morphing responsive viewport */
+.ys-viewport-backdrop {
+  background:
+    radial-gradient(720px 340px at 50% 0%, rgba(205, 232, 220, 0.1), transparent 72%),
+    #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 720px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Device Frame Shell — morphs cleanly across M3 Expanded / Medium / Compact */
+.ys-device-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1096px;
+  height: 688px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(213, 205, 191, 0.38);
+  box-shadow: 0 24px 56px rgba(2, 6, 23, 0.56);
+  background: var(--md-sys-color-surface);
+  transition: max-width 0.4s var(--ys-spring), border-radius 0.4s var(--ys-spring);
+  display: flex;
+  flex-direction: column;
+}
+
+.ys-device-frame[data-device="tablet"] {
+  max-width: 748px;
+  border-radius: 26px;
+  border: 6px solid #1e293b;
+}
+
+.ys-device-frame[data-device="mobile"] {
+  max-width: 396px;
+  height: 716px;
+  border-radius: 38px;
+  border: 8px solid #1e293b;
+}
+
+/* Mobile Status Bar (shown only in Compact / Mobile viewport) */
+.ys-mobile-statusbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px 6px;
+  background: var(--md-sys-color-surface);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  flex-shrink: 0;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-mobile-statusbar {
+  display: flex;
+}
+
+.ys-mobile-notch {
+  width: 78px;
+  height: 18px;
+  background: #1b211c;
+  border-radius: 999px;
+}
+
+/* Live M3 Expressive Token & 8dp Grid Inspector Bar */
+.ys-token-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #141c18;
+  color: #e9e4da;
+  font-size: 0.72rem;
+  border-bottom: 1px solid #2b3831;
+  flex-shrink: 0;
+}
+
+.ys-device-frame.show-tokens .ys-token-banner {
+  display: flex;
+}
+
+.ys-device-frame.show-tokens .ys-main-scroll {
+  background-image:
+    linear-gradient(to right, rgba(27, 77, 62, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 77, 62, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ys-token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(34, 46, 39, 0.92);
+  border: 1px solid #3c5145;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.67rem;
+}
+
+.ys-token-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   M3 CANONICAL ADAPTIVE SHELL
+   Expanded (3-Col) -> Medium (2-Col) -> Compact (Top App Bar + Nav Bar + FAB)
+   ========================================================================== */
+.ys-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 244px;
+  background: var(--md-sys-color-surface);
+  position: relative;
+}
+
+.ys-device-frame[data-device="tablet"] .ys-shell {
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-shell {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* M3 Standard Navigation Drawer (Expanded & Medium) */
+.ys-left-rail {
+  background:
+    radial-gradient(240px 200px at 0% 0%, rgba(205, 232, 220, 0.34), transparent 72%),
+    var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-left-rail {
+  display: none;
+}
+
+.ys-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 16px;
+}
+
+.ys-logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--md-sys-shape-medium);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(27, 77, 62, 0.28);
+}
+
+.ys-brand-name {
+  font-family: var(--ys-font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  font-variation-settings: "opsz" 24, "SOFT" 60;
+  letter-spacing: -0.025em;
+  color: var(--md-sys-color-primary);
+  line-height: 1.1;
+}
+
+/* M3 Extended FAB inside Navigation Drawer (16dp corner radius, tactile warm terracotta or forest container) */
+.ys-create-cta {
+  margin: 0 0 12px;
+  width: 100%;
+  min-height: 48px;
+  appearance: none;
+  border: none;
+  border-radius: var(--md-sys-shape-large);
+  background: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  font-family: var(--ys-font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(180, 76, 46, 0.28);
+  transition: box-shadow 0.2s var(--ys-spring), background-color 0.16s ease, transform 0.2s var(--ys-spring);
+}
+
+.ys-create-cta:hover {
+  background: #9c3e23;
+  box-shadow: 0 6px 18px rgba(180, 76, 46, 0.34);
+  transform: translateY(-1px);
+}
+
+.ys-create-cta:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* M3 Navigation Drawer Active Pill Destinations */
+.ys-nav-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: var(--md-sys-shape-full);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--ys-font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ys-nav-btn:hover {
+  background: rgba(27, 77, 62, 0.07);
+  color: var(--md-sys-color-on-surface);
+}
+
+.ys-nav-btn.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 700;
+}
+
+.ys-nav-btn:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.ys-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ys-nav-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--md-sys-shape-full);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ys-nav-btn.active .ys-nav-count {
+  background: rgba(255, 253, 249, 0.65);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.ys-nav-divider {
+  height: 1px;
+  background: var(--md-sys-color-outline-variant);
+  margin: 10px 12px;
+}
+
+/* M3 Compact Top App Bar & Bottom Navigation Bar (64x32dp Active Pill + Floating 16dp FAB) */
+.ys-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-mobile-header {
+  display: flex;
+}
+
+.ys-mobile-bottombar {
+  display: none;
+  align-items: center;
+  justify-content: space-around;
+  height: 76px;
+  padding: 6px 12px 10px;
+  background: var(--md-sys-color-surface-container);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-mobile-bottombar {
+  display: flex;
+}
+
+.ys-mob-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--ys-font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.ys-mob-indicator {
+  width: 64px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s var(--ys-spring), color 0.18s ease;
+}
+
+.ys-mob-tab:hover .ys-mob-indicator {
+  background: rgba(27, 77, 62, 0.08);
+}
+
+.ys-mob-tab.active {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+.ys-mob-tab.active .ys-mob-indicator {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* M3 Floating Extended FAB (16dp corner radius, Terracotta accent anchored above Mobile Nav Bar) */
+.ys-mob-fab {
+  display: none;
+  position: absolute;
+  right: 16px;
+  bottom: 92px;
+  z-index: 25;
+  height: 52px;
+  appearance: none;
+  border: none;
+  background: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  font-family: var(--ys-font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0 18px;
+  border-radius: var(--md-sys-shape-large);
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(180, 76, 46, 0.36);
+  transition: transform 0.2s var(--ys-spring), box-shadow 0.2s ease, background-color 0.16s ease;
+}
+
+.ys-mob-fab:hover {
+  background: #9c3e23;
+  transform: translateY(-2px);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-mob-fab {
+  display: inline-flex;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-mob-fab.is-hidden {
+  display: none;
+}
+
+/* Center Main Content Pane — Warm Sunlit Paper Canvas */
+.ys-main-scroll {
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+  min-height: 0;
+  position: relative;
+  background:
+    radial-gradient(520px 240px at 90% 0%, rgba(253, 239, 208, 0.45), transparent 70%),
+    var(--md-sys-color-surface);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-main-scroll {
+  padding: 14px 16px 92px;
+}
+
+/* Expressive Neighborhood Greeting Ribbon */
+.ys-board-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ys-board-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-tertiary);
+  margin-bottom: 2px;
+}
+
+.ys-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ys-view-header h3,
+.ys-board-hero h3 {
+  font-family: var(--ys-font-display);
+  font-size: 1.46rem;
+  font-weight: 700;
+  font-variation-settings: "opsz" 32, "SOFT" 55;
+  letter-spacing: -0.02em;
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* M3 Search Bar (Full Pill, surface-container-high, 48dp height, borderless at rest) */
+.ys-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  background: var(--md-sys-color-surface-container);
+  border: 2px solid transparent;
+  border-radius: var(--md-sys-shape-full);
+  padding: 0 18px;
+  margin-bottom: 14px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ys-search-bar:focus-within {
+  background: var(--md-sys-color-surface-container-lowest);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--ys-font-ui);
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.ys-search-bar input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* M3 Filter Chips (8dp Rounded Rectangles, 34dp height, Leading Checkmark when Selected) */
+.ys-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ys-filter-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--ys-font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0 14px;
+  border-radius: var(--md-sys-shape-small);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ys-spring);
+}
+
+.ys-filter-chip:hover {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+}
+
+.ys-filter-chip.active {
+  background: var(--md-sys-color-primary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-primary-container);
+  padding-left: 10px;
+}
+
+.ys-chip-check {
+  display: none;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.ys-filter-chip.active .ys-chip-check {
+  display: inline-block;
+}
+
+/* M3 Expressive Editorial Bulletin Cards */
+.ys-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-cards-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.ys-sign-card {
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-large);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--md-sys-elevation-1);
+  transition: box-shadow 0.28s var(--ys-spring), border-color 0.2s ease, transform 0.28s var(--ys-spring);
+}
+
+.ys-sign-card:hover {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-3px);
+}
+
+/* Rich Editorial Illustrated Banner with Subtle Warm Vignette & Hover Drift */
+.ys-card-banner {
+  position: relative;
+  height: 148px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px 14px;
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container);
+}
+
+.ys-card-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ys-spring);
+}
+
+.ys-sign-card:hover .ys-card-banner img {
+  transform: scale(1.045);
+}
+
+.ys-card-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 33, 28, 0.08) 0%, rgba(27, 33, 28, 0.04) 48%, rgba(20, 28, 24, 0.68) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ys-banner-top-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 2;
+}
+
+.ys-banner-pill {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-small);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.ys-banner-pill.is-paid {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.ys-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px 4px;
+}
+
+.ys-card-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ys-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--md-sys-shape-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ys-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fffdf9;
+  flex-shrink: 0;
+}
+
+.ys-author-meta {
+  min-width: 0;
+}
+
+.ys-author-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ys-author-sub {
+  font-size: 0.71rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* M3 Assist/Status Tags (8dp shape) */
+.ys-cat-badge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-small);
+  flex-shrink: 0;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 6px rgba(27, 33, 28, 0.14);
+}
+
+.ys-cat-badge.volunteer {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.ys-cat-badge.event {
+  background: var(--md-sys-color-event-container);
+  color: var(--md-sys-color-on-event-container);
+}
+
+.ys-card-body {
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ys-card-title {
+  font-family: var(--ys-font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variation-settings: "opsz" 24, "SOFT" 45;
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 6px;
+  line-height: 1.24;
+}
+
+.ys-card-desc {
+  font-size: 0.82rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin: 0 0 12px;
+  line-height: 1.48;
+  flex: 1;
+}
+
+.ys-funded-note {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-primary-container);
+  background: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-small);
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.ys-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--md-sys-color-outline-variant);
+}
+
+/* M3 Full-Pill Buttons (Filled, Outlined, Tonal, Tertiary) — 38dp Desktop / 44dp Mobile */
+.ys-btn-outline,
+.ys-btn-solid,
+.ys-btn-emerald,
+.ys-btn-tonal {
+  appearance: none;
+  min-height: 38px;
+  font-family: var(--ys-font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0 16px;
+  border-radius: var(--md-sys-shape-full);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease, transform 0.16s var(--ys-spring);
+}
+
+.ys-device-frame[data-device="mobile"] .ys-btn-outline,
+.ys-device-frame[data-device="mobile"] .ys-btn-solid,
+.ys-device-frame[data-device="mobile"] .ys-btn-emerald,
+.ys-device-frame[data-device="mobile"] .ys-btn-tonal {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.ys-btn-outline {
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.ys-btn-outline:hover {
+  background: rgba(27, 77, 62, 0.08);
+  border-color: var(--md-sys-color-primary);
+}
+
+.ys-btn-tonal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: 1px solid transparent;
+}
+
+.ys-btn-tonal:hover {
+  background: #cfdecb;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-btn-solid {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: 1px solid transparent;
+}
+
+.ys-btn-solid:hover {
+  background: #13392e;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-btn-emerald {
+  background: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  border: 1px solid transparent;
+}
+
+.ys-btn-emerald:hover {
+  background: #9c3e23;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-btn-outline:focus-visible,
+.ys-btn-solid:focus-visible,
+.ys-btn-emerald:focus-visible,
+.ys-btn-tonal:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* M3 Supporting Right Pane (Expanded Desktop only) */
+.ys-right-rail {
+  background: var(--md-sys-color-surface-container-low);
+  border-left: 1px solid var(--md-sys-color-outline-variant);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.ys-device-frame[data-device="tablet"] .ys-right-rail,
+.ys-device-frame[data-device="mobile"] .ys-right-rail {
+  display: none;
+}
+
+.ys-context-box {
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-large);
+  padding: 14px;
+}
+
+.ys-context-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-tertiary);
+  margin-bottom: 4px;
+}
+
+.ys-context-title {
+  font-family: var(--ys-font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 6px;
+}
+
+.ys-context-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--md-sys-color-outline-variant);
+}
+
+.ys-context-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ys-mail-callout {
+  background:
+    radial-gradient(220px 140px at 100% 0%, rgba(180, 76, 46, 0.14), transparent 72%),
+    var(--md-sys-color-tertiary-container);
+  border: 1px solid rgba(180, 76, 46, 0.25);
+  border-radius: var(--md-sys-shape-large);
+  padding: 14px;
+}
+
+.ys-mail-callout h4 {
+  font-family: var(--ys-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-tertiary-container);
+  margin: 0 0 4px;
+}
+
+.ys-mail-callout p {
+  font-size: 0.76rem;
+  color: var(--md-sys-color-on-tertiary-container);
+  opacity: 0.9;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   JOURNEY 1: CREATE A SIGN WIZARD + ADAPTIVE DUAL/SPLIT PREVIEW + CONFIRM
+   ========================================================================== */
+.ys-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.ys-step-dot {
+  padding: 4px 11px;
+  border-radius: var(--md-sys-shape-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ys-step-dot.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.ys-step-dot.done {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.ys-form-card {
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-large);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-field-row {
+  grid-template-columns: 1fr;
+}
+
+.ys-field label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+/* M3 Outlined Text Fields */
+.ys-field input,
+.ys-field textarea,
+.ys-field select {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--ys-font-ui);
+  font-size: 0.86rem;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-small);
+  padding: 8px 12px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.ys-field input:focus,
+.ys-field textarea:focus,
+.ys-field select:focus {
+  outline: none;
+  background: var(--md-sys-color-surface-container-lowest);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.ys-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.ys-privacy-toggle-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--md-sys-shape-medium);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Adaptive Dual Preview */
+.ys-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+.ys-preview-col-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 8px;
+}
+
+/* Interactive Bexley, OH Privacy Radius Map + Spring Pin-Drop Animation */
+.ys-map-card {
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-large);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.ys-map-canvas {
+  position: relative;
+  height: 196px;
+  background: #e9efe4;
+  overflow: hidden;
+}
+
+.ys-map-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes ysRadiusPulse {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes ysPinDrop {
+  0% {
+    transform: translateY(-18px) scale(0.75);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(2px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.ys-map-pulse {
+  animation: ysRadiusPulse 2.4s ease-in-out infinite;
+}
+
+.ys-map-pin-drop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ysPinDrop 0.45s var(--ys-spring) both;
+}
+
+.ys-map-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(27, 33, 28, 0.9);
+  color: #fffdf9;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--md-sys-shape-small);
+}
+
+.ys-map-badge.is-unlocked {
+  background: var(--md-sys-color-primary);
+}
+
+/* Confirmation + Inline Off-Platform Mailout Banner */
+.ys-confirm-banner {
+  background: var(--md-sys-color-primary-container);
+  border-radius: var(--md-sys-shape-large);
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ys-inline-tip {
+  background: var(--md-sys-color-tertiary-container);
+  border: 1px solid rgba(180, 76, 46, 0.24);
+  border-radius: var(--md-sys-shape-large);
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* M3 Dialog (28dp Extra Large Shape, Warm Cream Surface, Level-3 Elevation) */
+.ys-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(20, 28, 24, 0.56);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ys-modal-backdrop.open {
+  display: flex;
+}
+
+@keyframes ysDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ys-modal-card {
+  width: min(492px, 100%);
+  max-height: 92%;
+  overflow-y: auto;
+  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: var(--md-sys-shape-extra-large);
+  box-shadow: var(--md-sys-elevation-3);
+  padding: 24px;
+  animation: ysDialogIn 0.24s var(--ys-spring) both;
+}
+
+/* Tactile Interactive 3D Flippable 4x6 Neighborhood Postcard + USPS Ink Stamp */
+.ys-postcard-stage {
+  perspective: 1100px;
+  margin: 14px 0;
+}
+
+.ys-postcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 214px;
+  transform-style: preserve-3d;
+  transition: transform 0.62s var(--ys-spring);
+}
+
+.ys-postcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ys-postcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 10px 24px rgba(27, 33, 28, 0.14);
+}
+
+.ys-postcard-front {
+  background: #1b4d3e;
+  color: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.ys-postcard-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ys-postcard-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 28, 24, 0.14) 0%, rgba(20, 28, 24, 0.82) 100%);
+}
+
+.ys-postcard-front-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ys-postcard-back {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(213, 205, 191, 0.25) 24px),
+    #fffaf0;
+  color: var(--md-sys-color-on-surface);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.ys-device-frame[data-device="mobile"] .ys-postcard-back {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.ys-postcard-stamp-box {
+  border: 1.5px dashed var(--md-sys-color-outline);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-block;
+  margin-bottom: 10px;
+  background: rgba(255, 253, 249, 0.8);
+}
+
+@keyframes ysInkStamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.9);
+  }
+  70% {
+    opacity: 0.95;
+    transform: rotate(-8deg) scale(0.95);
+  }
+  100% {
+    opacity: 0.92;
+    transform: rotate(-10deg) scale(1);
+  }
+}
+
+.ys-usps-ink-stamp {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 5;
+  border: 2.5px solid #b44c2e;
+  color: #b44c2e;
+  background: rgba(255, 250, 240, 0.9);
+  font-family: var(--ys-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transform: rotate(-10deg);
+  animation: ysInkStamp 0.36s var(--ys-spring) both;
+  box-shadow: 0 2px 8px rgba(180, 76, 46, 0.2);
+}
+
+/* Design System Spec Strip below the interactive prototype */
+.ys-system-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ys-spec-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.ys-spec-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ys-swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.ys-swatch-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 860px) {
+  .ys-system-grid {
+    grid-template-columns: 1fr;
+  }
+  .ys-viewport-backdrop {
+    padding: 10px;
+  }
+}

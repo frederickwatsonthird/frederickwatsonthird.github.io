@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check-In Case Study — Frederick (Rick) Watson</title>
+  <meta name="description" content="Check-In mobile UX case study by Frederick (Rick) Watson — accessibility-first movie discovery, ~20 double-blind participants, WCAG overhaul, and interactive Figma prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html" class="active">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow emerald">Case Study 02 · Accessible Mobile Product UX</span>
+        <h1>Check-In removes scheduling stress and accessibility guesswork from moviegoing.</h1>
+        <p class="hero-sub">
+          An end-to-end entertainment discovery, ticket booking, and contactless QR check-in app surfacing closed captions, hearing-assist formats, and crowd-size estimates upfront.
+        </p>
+        <div class="btn-row" style="margin-top:24px;">
+          <a class="btn btn-primary" href="https://www.figma.com/proto/3vXPpHlyi9X9NxLVkSBTLc/Checkin-app-wireframe?node-id=369-1495&scaling=scale-down&page-id=363%3A544&starting-point-node-id=369%3A1495&t=IMVvEhjO1FT9Jetk-1" target="_blank" rel="noopener noreferrer">Open Interactive Figma Prototype</a>
+        </div>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Role</div>
+            <div class="meta-v">Solo E2E UXD &amp; UXR</div>
+          </div>
+          <div>
+            <div class="meta-k">Validation</div>
+            <div class="meta-v">~20 Double-Blind Participants</div>
+          </div>
+          <div>
+            <div class="meta-k">Key Craft</div>
+            <div class="meta-v">WCAG, Screen Readers &amp; Systems</div>
+          </div>
+          <div>
+            <div class="meta-k">Deliverable</div>
+            <div class="meta-v">Interactive Figma Prototype</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Framing + Hero Screens -->
+    <section class="section">
+      <div class="container cs-split">
+        <div>
+          <span class="eyebrow">01 · Problem Framing</span>
+          <h2>Three recurring friction points surfaced in discovery research</h2>
+          <p class="section-lead" style="margin-bottom:24px;">Grounded in user interviews and MPAA market research, moviegoers consistently hit barriers before they ever reached the theater.</p>
+          <div class="hairline-list">
+            <div class="hairline-row">
+              <span class="row-num">01</span>
+              <div>
+                <h3>Scheduling overload</h3>
+                <p>Busy adults and families struggle to filter dense movie catalogs and showtimes to preferred days and hours.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num emerald">02</span>
+              <div>
+                <h3>Hidden accessibility options</h3>
+                <p>Guests with hearing impairments face anxiety and extra calls just to confirm closed captions or assistive listening equipment.</p>
+              </div>
+            </div>
+            <div class="hairline-row">
+              <span class="row-num">03</span>
+              <div>
+                <h3>Crowd-size uncertainty</h3>
+                <p>Guests with health or social sensitivities want to gauge expected theater crowd sizes before committing to seats.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-stage transparent-stage">
+          <img src="assets/checkin/ci_final_home_tickets.png" alt="Check-In final Home and Tickets screens" style="max-height:480px;" />
+          <p class="visual-caption">Final Home discovery and Ticket Selection screens surfacing format badges and Estimated Crowd Size (Small 1–15).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Universal Profile & Early Exploration -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · Personalization &amp; Early Wireframes</span>
+            <h2>Universal profile filters keep users in control without repeat setup</h2>
+          </div>
+        </div>
+
+        <div class="cs-split wide-media">
+          <div class="visual-stage transparent-stage">
+            <img src="assets/checkin/ci_profile_wf.png" alt="Check-In profile customization wireframe with preferred days, times, formats, and crowd size" style="max-height:460px;" />
+            <p class="visual-caption">Persistent profile filters: preferred days, times, subtitled/hearing-assist formats, and crowd size (Small 1–15).</p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div class="hairline-list">
+              <div class="hairline-row">
+                <span class="row-num emerald">A</span>
+                <div>
+                  <h3>Upfront accessibility filtering</h3>
+                  <p>Rather than burying assistive options inside checkout, universal profile filters automatically strip out incompatible showings from the landing feed.</p>
+                </div>
+              </div>
+              <div class="hairline-row">
+                <span class="row-num">B</span>
+                <div>
+                  <h3>Eye &amp; thumb-reach ergonomics</h3>
+                  <p>Paper wireframe explorations incorporated eye-tracking and single-hand reach heatmaps to anchor Search, Check-In, and Notifications in comfortable lower zones.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-stage light-matte">
+              <img src="assets/checkin/ci_paper_wf.png" alt="Six early hand-drawn paper wireframes exploring movie discovery and bottom navigation" />
+              <p class="visual-caption" style="color:#475569;">Early paper sketches iterating discovery hierarchy and persistent bottom-bar placement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Double-Blind Usability Table -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">03 · Double-Blind Usability Studies</span>
+            <h2>Roughly twenty double-blind participants drove a visual and flow overhaul</h2>
+            <p class="section-lead">Two iterative feedback rounds tested the low-fidelity wireframe first, followed by a colored prototype with onboarding.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Focus Area</th>
+                <th>Round 1 Findings (Flow &amp; Utility)</th>
+                <th>Round 2 Findings (Visual Craft &amp; Edge Cases)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Discovery</strong></td>
+                <td>Recommended Movies carousel validated as a high-value primary entry point.</td>
+                <td>Participants pushed back directly on early visual design quality and contrast.</td>
+              </tr>
+              <tr>
+                <td><strong>Core Flow</strong></td>
+                <td>Booking and check-in flow praised for simplicity and low cognitive load.</td>
+                <td>New onboarding sequence felt natural and intuitive within the first-run flow.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Edge Cases</strong></td>
+                <td>Sending and receiving tickets emerged as a key everyday utility hook.</td>
+                <td>Users expected automatic cancellation if a reserved ticket goes unredeemed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Stage Evolution -->
+    <section class="section section-border">
+      <div class="container" data-switcher>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 · Critique-Driven Craft Overhaul</span>
+            <h2>Peer critique and WCAG standards transformed early mocks into a cohesive UI</h2>
+            <p class="section-lead">Compare all three stages side by side or focus on an individual step to inspect how Round 2 visual feedback reshaped the system.</p>
+          </div>
+        </div>
+
+        <div class="switcher-bar" role="tablist" aria-label="Check-In design evolution views">
+          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">All 3 Stages Side-by-Side</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">01 · Low-Fi Wireframe</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">02 · Post-Study 1 Build</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">03 · Final WCAG System</button>
+        </div>
+
+        <div class="switch-panel active" role="tabpanel">
+          <div class="evolution-grid">
+            <div class="evo-card">
+              <span class="project-num">01 · Low-Fi Wireframe</span>
+              <img src="assets/checkin/ci_before_lofi.png" alt="Check-In low-fidelity movie detail wireframe" />
+              <p>Validated basic booking hierarchy, touch targets, and single-hand reach in Round 1.</p>
+            </div>
+            <div class="evo-card">
+              <span class="project-num">02 · Post-Study 1 Build</span>
+              <img src="assets/checkin/ci_after_s1.png" alt="Check-In early colored prototype after study 1" />
+              <p>Added imagery and trailers, but Round 2 participants flagged weak visual harmony and contrast.</p>
+            </div>
+            <div class="evo-card featured">
+              <span class="project-num emerald">03 · Final WCAG System</span>
+              <img src="assets/checkin/ci_final_home_tickets.png" alt="Check-In final WCAG warm-beige screens" />
+              <p>Peer critique, WCAG contrast rules, and Gestalt grouping unified warm-beige tokens, clear hierarchy, and upfront crowd-size controls.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage">
+            <img src="assets/checkin/ci_before_lofi.png" alt="Check-In low-fidelity wireframe" style="max-height:460px;" />
+            <p class="visual-caption">Stage 01 — Low-fidelity prototype used to validate core booking flow and reachability.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage">
+            <img src="assets/checkin/ci_after_s1.png" alt="Check-In early colored build" style="max-height:460px;" />
+            <p class="visual-caption">Stage 02 — Early color exploration; candid Round 2 double-blind critique exposed visual clutter and low polish.</p>
+          </div>
+        </div>
+        <div class="switch-panel" role="tabpanel">
+          <div class="visual-stage transparent-stage">
+            <img src="assets/checkin/ci_final_home_tickets.png" alt="Check-In final WCAG compliant system" style="max-height:460px;" />
+            <p class="visual-caption">Stage 03 — Rebuilt around WCAG contrast ratios, design-system consistency, and immediate crowd-size &amp; format badges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final 4-Up Flow -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">05 · Final End-to-End Flow</span>
+            <h2>Four cohesive screens connect personalized discovery to QR check-in</h2>
+          </div>
+          <a class="btn btn-emerald" href="https://www.figma.com/proto/3vXPpHlyi9X9NxLVkSBTLc/Checkin-app-wireframe?node-id=369-1495&scaling=scale-down&page-id=363%3A544&starting-point-node-id=369%3A1495&t=IMVvEhjO1FT9Jetk-1" target="_blank" rel="noopener noreferrer">Try Live Figma Prototype ↗</a>
+        </div>
+
+        <div class="visual-stage transparent-stage" style="margin-bottom:32px;">
+          <img src="assets/checkin/ci_final_4up.png" alt="Four final Check-In mobile screens from Home discovery through QR ticket scan" style="max-height:460px;" />
+        </div>
+
+        <div class="pillars-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="pillar-item emerald">
+            <h3>Screen-reader dialog onboarding</h3>
+            <p>Replaced early text-on-image onboarding panels with accessible dialog containers built for screen readers and text-to-speech tools.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>Contactless &amp; shareable entry</h3>
+            <p>Persistent bottom-right check-in trigger, Send Ticket to Contact confirmation action, and dual Username or QR scan entry.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>Handoff priorities</h3>
+            <p>Next iterations target automated unredeemed-ticket cancellation, documented component specs for engineering, and rotating test moderators.</p>
+          </div>
+        </div>
+
+        <div class="next-study" style="margin-top:48px;">
+          <div>
+            <span class="eyebrow">Next Case Study</span>
+            <h3>Street Fighter × Jordan (I–VI) Concept Collection</h3>
+            <p>Six 3D sneaker colorway concepts translating iconic fighting game protagonists onto Jordan I–VI silhouettes.</p>
+          </div>
+          <a class="btn btn-primary" href="sf-jordan.html">Explore SF × Jordan →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">Frederick (Rick) Watson · UX &amp; Product Designer</div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="mailto:frederickwatsonthird@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/rick-watson" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resident Evil Outbreak — Video Game UI &amp; Interactive Console Prototype — Frederick (Rick) Watson</title>
+  <meta name="description" content="Playable 10-foot video game UI and real-time co-op HUD prototype for a Resident Evil Outbreak remake — evolved from a 2023 Adobe XD concept into a live browser build with Gamepad API support by Frederick (Rick) Watson." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="outbreak-demo.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html" class="active">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow">Video Game UI · Interactive 10-Foot Console Prototype</span>
+        <h1>Resident Evil Outbreak — Video Game UI &amp; Co-Op HUD</h1>
+        <p class="hero-sub">
+          An end-to-end 10-foot video game UI modernization of the 2003 PS2 survival-horror classic — evolved from a 2023 Adobe XD motion concept into a <strong>live, playable browser prototype</strong> featuring native Xbox/PlayStation controller support (Gamepad API), RE-Engine distressed typography and prompt glyphs, 8 survivor loadouts, 10 atmospheric scenarios, and a non-blocking real-time co-op inventory, blueprint map, and files HUD.
+        </p>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Discipline</div>
+            <div class="meta-v">Video Game UI · 10-Foot Console</div>
+          </div>
+          <div>
+            <div class="meta-k">Scope</div>
+            <div class="meta-v">Playable 5-Screen Flow + Co-Op HUD</div>
+          </div>
+          <div>
+            <div class="meta-k">Tooling</div>
+            <div class="meta-v">HTML/CSS/JS · Gamepad API · Adobe XD</div>
+          </div>
+          <div>
+            <div class="meta-k">Evolution</div>
+            <div class="meta-v">2023 XD Concept → 2026 Playable Build</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Playable 10-Foot Console Menu & Co-Op HUD Prototype -->
+    <section class="ob-stage-section" id="outbreak-demo-root" aria-label="Interactive Resident Evil Outbreak Console UI Demo">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow emerald">Live Playable Video Game UI Prototype</span>
+            <h2>Play the 5-screen console flow &amp; real-time Co-Op HUD</h2>
+            <p class="section-lead">Navigate with <strong>Arrow keys / WASD + Enter / Esc</strong>, mouse clicks, or a plugged-in <strong>Xbox / PlayStation controller</strong>. Switch across all 8 survivors, browse all 10 scenarios across File #1 &amp; File #2, combine or hand off items in real time, and toggle <strong>2026 WCAG Craft</strong> to compare 10-foot accessibility upgrades live.</p>
+          </div>
+        </div>
+
+        <!-- UX Inspector & Step-Jump Toolbar -->
+        <div class="ob-toolbar">
+          <div class="ob-step-pills" role="group" aria-label="Jump to console flow screen">
+            <button type="button" class="ob-step-pill active" data-jump="startup">01 · Start-Up</button>
+            <button type="button" class="ob-step-pill" data-jump="mainmenu">02 · Main Menu</button>
+            <button type="button" class="ob-step-pill" data-jump="character">03 · Characters</button>
+            <button type="button" class="ob-step-pill" data-jump="scenario">04 · Scenarios</button>
+            <button type="button" class="ob-step-pill" data-jump="hud">05 · Co-Op HUD</button>
+          </div>
+          <div class="ob-tools-right">
+            <span class="ob-gamepad-badge" id="ob-gamepad-badge">
+              <span class="ob-gamepad-dot" aria-hidden="true"></span>
+              <span id="ob-gamepad-label">Gamepad Ready</span>
+            </span>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-wcag" aria-pressed="false" title="Toggle 2026 10-foot WCAG contrast scrim &amp; type upgrades">2026 WCAG Craft</button>
+            <button type="button" class="ob-toggle-btn is-sky" id="ob-btn-safezone" aria-pressed="false" title="Show 5% TV overscan title-safe bounds">5% Safe Zone</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-prompts">Prompts: Xbox (A/B)</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-sfx" aria-pressed="true">SFX: On</button>
+            <button type="button" class="ob-toggle-btn" id="ob-btn-fullscreen" title="Open console prototype fullscreen">Fullscreen ⛶</button>
+          </div>
+        </div>
+
+        <!-- 16:9 Console Stage -->
+        <div class="ob-viewport-shell" id="ob-viewport-shell">
+          <div class="ob-console-stage" id="ob-stage" tabindex="0" aria-label="Resident Evil Outbreak 10-Foot Console Prototype Stage">
+            <!-- Real CDC Bio-Cell Photo Backdrop (with canvas fallback) -->
+            <div class="ob-bio-photo" id="ob-bio-photo" aria-hidden="true"></div>
+            <canvas class="ob-bio-canvas" id="ob-bio-canvas" aria-hidden="true"></canvas>
+
+            <!-- Screen 1: Start-Up -->
+            <div class="ob-screen ob-startup active" data-screen="startup">
+              <div class="ob-logo-lockup">
+                <svg class="ob-logo-svg" viewBox="0 0 920 285" role="img" aria-label="Resident Evil Outbreak" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <!-- Authentic RE2 / RE3 Remake solid-ink + chipped-paint distress filter -->
+                    <filter id="ob-re-distress" x="-6%" y="-10%" width="112%" height="124%" color-interpolation-filters="sRGB">
+                      <!-- Subtle rough stencil edge -->
+                      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.05" numOctaves="3" seed="11" result="edgeNoise" />
+                      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.25" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+                      <!-- Crisp chipped-paint speckles (~88% solid ink, ~12% sharp weathered cutouts) -->
+                      <feTurbulence type="fractalNoise" baseFrequency="0.065 0.095" numOctaves="5" seed="29" result="grunge" />
+                      <feColorMatrix in="grunge" type="matrix"
+                        values="0 0 0 0 1
+                                0 0 0 0 1
+                                0 0 0 0 1
+                                8.5 0 0 0 -2.15" result="grungeMask" />
+                      <feComposite in="roughened" in2="grungeMask" operator="in" result="distressed" />
+                      <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#000000" flood-opacity="0.88" />
+                    </filter>
+                  </defs>
+
+                  <g filter="url(#ob-re-distress)">
+                    <!-- Main Title: RESIDENT EVIL (tight, tall RE2/RE3 Remake continuity) -->
+                    <text x="460" y="144" text-anchor="middle" class="ob-svg-re-main">
+                      <tspan class="ob-svg-red">R</tspan><tspan class="ob-svg-white">ESIDENT </tspan><tspan class="ob-svg-red">E</tspan><tspan class="ob-svg-white">VIL</tspan>
+                    </text>
+
+                    <!-- Subtitle: OUTBREAK — clean boxless lockup matching RE2/RE3 typeface & red RE -->
+                    <text x="460" y="246" text-anchor="middle" class="ob-svg-re-sub">
+                      <tspan class="ob-svg-white">OUTB</tspan><tspan class="ob-svg-red">RE</tspan><tspan class="ob-svg-white">AK</tspan>
+                    </text>
+                  </g>
+                </svg>
+              </div>
+              <div class="ob-startup-prompt" id="ob-startup-prompt">START GAME</div>
+              <div class="ob-startup-footnote">NON-COMMERCIAL FAN UI STUDY · INTERACTIVE 10-FOOT CONSOLE PROTOTYPE</div>
+            </div>
+
+            <!-- Screen 2: Main Menu -->
+            <div class="ob-screen ob-main-menu" data-screen="mainmenu">
+              <div>
+                <div class="ob-menu-heading">Main Menu</div>
+                <div class="ob-menu-list" id="ob-main-menu-list"></div>
+              </div>
+              <div class="ob-menu-status-card">
+                <div class="ob-menu-status-k" id="ob-menu-status-k">Start Game</div>
+                <div class="ob-menu-status-v" id="ob-menu-status-v">Launch an online co-op lobby or solo survival session across File #1 &amp; File #2.</div>
+              </div>
+              <div class="ob-footer-prompts" id="ob-mainmenu-footer"></div>
+            </div>
+
+            <!-- Screen 3: Character Select -->
+            <div class="ob-screen ob-character" data-screen="character">
+              <div class="ob-char-col-left">
+                <div class="ob-menu-heading">Character</div>
+                <div class="ob-roster-list" id="ob-char-roster"></div>
+              </div>
+              <div class="ob-char-col-mid">
+                <div class="ob-char-heading-row">
+                  <span class="ob-char-name" id="ob-char-name">Kevin Ryman</span>
+                  <span class="ob-char-occupation" id="ob-char-role">R.P.D. Police Officer</span>
+                </div>
+                <p class="ob-char-bio" id="ob-char-bio"></p>
+                <div class="ob-char-abilities" id="ob-char-abilities"></div>
+                <div class="ob-char-slot-preview" id="ob-char-slots-preview"></div>
+              </div>
+              <div class="ob-char-portrait-stage" id="ob-char-portrait-stage"></div>
+              <div class="ob-footer-prompts ob-char-footer" id="ob-char-footer"></div>
+            </div>
+
+            <!-- Screen 4: Scenario Select -->
+            <div class="ob-screen ob-scenario" data-screen="scenario">
+              <div class="ob-scenario-bg-wrap" id="ob-scenario-bg-wrap"></div>
+              <div class="ob-mode-corner" id="ob-sc-mode-corner"></div>
+              <div class="ob-scenario-left">
+                <div class="ob-menu-heading">Scenario</div>
+                <div class="ob-scenario-list" id="ob-scenario-list"></div>
+              </div>
+              <div class="ob-scenario-right">
+                <span class="ob-placeholder-chip" id="ob-scenario-asset-chip" style="position:static;">Scene Slot · Drop js_bar.jpg</span>
+                <div class="ob-scenario-detail-box">
+                  <div class="ob-scenario-meta-row">
+                    <div class="ob-scenario-title" id="ob-scenario-title">Outbreak</div>
+                    <div class="ob-scenario-date" id="ob-scenario-date">September 24, 1998</div>
+                  </div>
+                  <p class="ob-scenario-blurb" id="ob-scenario-blurb"></p>
+                </div>
+              </div>
+              <div class="ob-footer-prompts ob-scenario-footer" id="ob-scenario-footer"></div>
+            </div>
+
+            <!-- Screen 5: Live Real-Time Co-Op Inventory HUD -->
+            <div class="ob-screen ob-hud" data-screen="hud">
+              <div class="ob-hud-world">
+                <div class="ob-hud-world-inner" id="ob-hud-world-inner"></div>
+                <div class="ob-hud-flashlight"></div>
+              </div>
+
+              <div class="ob-hud-topbar">
+                <div class="ob-hud-chapter" id="ob-hud-chapter">Outbreak (Chapter 1)</div>
+                <div class="ob-hud-tabs" id="ob-hud-tabs"></div>
+                <div class="ob-hud-playtime" id="ob-hud-playtime">PLAY TIME  00:42:40</div>
+              </div>
+
+              <div class="ob-hud-body" id="ob-hud-body"></div>
+
+              <div class="ob-hud-bottom">
+                <div class="ob-footer-prompts" id="ob-hud-footer"></div>
+              </div>
+
+              <!-- Stylized Off-Scale Corner-Cropped Viral Infection Gauge (Concept-Matched) -->
+              <div class="ob-hud-vitals" id="ob-hud-vitals">
+                <div class="ob-virus-readout-wrap" id="ob-virus-readout-wrap">
+                  <div class="ob-virus-pct" id="ob-virus-pct">34.2%</div>
+                  <div class="ob-virus-connector" id="ob-virus-connector" aria-hidden="true"></div>
+                </div>
+                <button type="button" class="ob-virus-dish" id="ob-virus-gauge" title="Live viral infection gauge — click to preview Low / Mid / High bacterial growth" aria-label="Viral infection gauge">
+                  <span class="ob-virus-layer is-low" id="ob-virus-layer-low" aria-hidden="true"></span>
+                  <span class="ob-virus-layer is-mid" id="ob-virus-layer-mid" aria-hidden="true"></span>
+                  <span class="ob-virus-layer is-high" id="ob-virus-layer-high" aria-hidden="true"></span>
+                  <canvas class="ob-virus-bacteria-canvas" id="ob-virus-bacteria-canvas" aria-hidden="true"></canvas>
+                  <span class="ob-virus-sheen" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Settings Modal -->
+            <div class="ob-modal-overlay" id="ob-settings-modal" role="dialog" aria-modal="true" aria-label="Console UI Settings">
+              <div class="ob-modal-box">
+                <div class="ob-menu-status-k">10-Foot Console Settings</div>
+                <h3 style="margin:0 0 12px;color:#fff;font-size:1.15rem;">Accessibility &amp; Input</h3>
+                <div class="ob-modal-row">
+                  <span>Use the toolbar above to toggle <strong>2026 WCAG Craft</strong>, <strong>5% Title-Safe Bounds</strong>, <strong>Prompt Icons</strong>, and <strong>UI SFX</strong> live on any screen.</span>
+                </div>
+                <div class="ob-modal-row" style="border-bottom:none;justify-content:flex-end;padding-top:14px;">
+                  <button type="button" class="ob-act-btn primary" id="ob-close-settings">Close Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5% TV Overscan Safe-Zone Overlay -->
+            <div class="ob-safezone" aria-hidden="true">
+              <span class="ob-safezone-label">5% TV Title-Safe Bounds</span>
+            </div>
+
+            <div class="ob-vignette" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="ob-controls-legend">
+          <div>
+            <strong>Controls:</strong>
+            <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> Navigate ·
+            <kbd>Enter</kbd> Confirm ·
+            <kbd>Esc</kbd> Return ·
+            <kbd>Q</kbd>/<kbd>E</kbd> Map/Files (<code>LB/RB</code>) ·
+            <kbd>C</kbd> Combine (<code>X</code>) ·
+            <kbd>P</kbd> Pass (<code>Y</code>)
+          </div>
+          <div>
+            <strong>Try in HUD:</strong> Combine <em>Green + Red Herb</em>, reload <em>Handgun + Ammo</em>, or <em>Pass</em> an item to P2–P4.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded YouTube Real-Time Motion Walkthrough -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">Design Origin · Original 2023 Adobe XD Walkthrough</span>
+            <h2>Where the concept started: motion choreography in Adobe XD</h2>
+            <p class="section-lead">Recorded live from the original 2023 Adobe XD prototype that served as the blueprint for the playable HTML/CSS/JS build above — establishing screen transitions, inline sub-menu expansion, and atmospheric pacing.</p>
+          </div>
+          <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=QFwL-yvVxuI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/QFwL-yvVxuI?rel=0"
+              title="Resident Evil Outbreak Remake Menu Concept — Real-Time Adobe XD Walkthrough"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Screen Before vs. After Modernization -->
+    <section class="section section-border">
+      <div class="container" data-switcher>
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Before vs. After Modernization (2003 → 2023)</span>
+            <h2>Inspect all five redesigned console screens side by side</h2>
+            <p class="section-lead">Compare the original 2003 PS2 interface against the modernized 16:9 remake flow across start-up, navigation, character selection, chapter indexing, and real-time co-op inventory management. Click any screen to zoom.</p>
+          </div>
+        </div>
+
+        <div class="switcher-bar" role="tablist" aria-label="Resident Evil Outbreak Screen Comparisons">
+          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">01 · Start-Up</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">02 · Main Menu</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">03 · Character Select</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">04 · Scenario Select</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">05 · Co-Op Inventory</button>
+        </div>
+
+        <!-- Tab 1: Start-Up -->
+        <div class="switch-panel active" role="tabpanel">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-label">Original Game (2003 · PS2)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/startup_orig.jpg" data-lightbox-title="Start-Up Screen — Original (2003)" style="background:#050914;">
+                <img src="assets/outbreak/startup_orig.jpg" alt="Original 2003 Resident Evil Outbreak start-up screen" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Centered 4:3 title with heavy red outer glow directly over bright blue eyeball artwork and generic "PRESS START BUTTON" prompt.</p>
+            </div>
+            <div class="ba-card featured">
+              <div class="ba-label emerald">Remake Concept (2023 · 16:9)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/startup_remake.jpg" data-lightbox-title="Start-Up Screen — Remake Concept (2023)" style="background:#050914;">
+                <img src="assets/outbreak/startup_remake.jpg" alt="Modernized Resident Evil Outbreak start-up screen concept" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Modern RE-Engine inspired 16:9 widescreen composition with dark left negative space, crisp typographic lockup, and explicit controller button affordance (<code>Press A to start</code>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Main Menu -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-label">Original Game (2003 · PS2)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/menu_orig.jpg" data-lightbox-title="Main Menu — Original (2003)" style="background:#050914;">
+                <img src="assets/outbreak/menu_orig.jpg" alt="Original 2003 Resident Evil Outbreak main menu" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Low-contrast centered list stacked over bright blue background highlights, forcing separate modal screens for single-player vs. network play.</p>
+            </div>
+            <div class="ba-card featured">
+              <div class="ba-label emerald">Remake Concept (2023 · 16:9)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/menu_remake.jpg" data-lightbox-title="Main Menu — Remake Concept (2023)" style="background:#050914;">
+                <img src="assets/outbreak/menu_remake.jpg" alt="Modernized Resident Evil Outbreak main menu concept with inline sub-navigation" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Left-anchored dark translucent scrim guarantees crisp contrast while expanding <strong>Host Game / Join Game / Single Player</strong> inline beneath <em>Start Game</em> — eliminating redundant screen loads.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Character Select -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-label">Original Game (2003 · PS2)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/character_orig.jpg" data-lightbox-title="Character Select — Original (2003)" style="background:#050914;">
+                <img src="assets/outbreak/character_orig.jpg" alt="Original 2003 Resident Evil Outbreak character select screen" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Small 8-character horizontal lineup with a crowded stat box (age, height, weight) and four competing bottom-bar button prompts.</p>
+            </div>
+            <div class="ba-card featured">
+              <div class="ba-label emerald">Remake Concept (2023 · 16:9)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/character_remake.jpg" data-lightbox-title="Character Select — Remake Concept (2023)" style="background:#050914;">
+                <img src="assets/outbreak/character_remake.jpg" alt="Modernized Resident Evil Outbreak character select screen featuring Kevin Ryman" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Vertical left-hand roster with crimson focus indicator paired with a full-height character render, concise gameplay-relevant abilities (<em>Kick, Expert Aim, .45 Auto Handgun</em>), and simplified <code>A Next / B Return</code> prompts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Scenario Select -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-label">Original Game (2003 · PS2)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/scenario_orig.jpg" data-lightbox-title="Scenario Select — Original (2003)" style="background:#050914;">
+                <img src="assets/outbreak/scenario_orig.jpg" alt="Original 2003 Resident Evil Outbreak scenario select carousel" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Horizontal thumbnail carousel revealing only one active scenario at a time, requiring slow left/right scrubbing to find chapters.</p>
+            </div>
+            <div class="ba-card featured">
+              <div class="ba-label emerald">Remake Concept (2023 · 16:9)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/scenario_remake.jpg" data-lightbox-title="Scenario Select — Remake Concept (2023)" style="background:#050914;">
+                <img src="assets/outbreak/scenario_remake.jpg" alt="Modernized Resident Evil Outbreak unified File 1 and File 2 scenario index" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Unifies both <strong>File #1 (Chapters 1–5)</strong> and <strong>File #2 (Chapters 6–10)</strong> into one scannable vertical index against a full-bleed environmental preview of J's Bar — cutting navigation time across all ten scenarios.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Co-Op Inventory HUD -->
+        <div class="switch-panel" role="tabpanel">
+          <div class="ba-grid">
+            <div class="ba-card">
+              <div class="ba-label">Original Game (2003 · PS2)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/inventory_orig.jpg" data-lightbox-title="Inventory Menu — Original (2003)" style="background:#050914;">
+                <img src="assets/outbreak/inventory_orig.jpg" alt="Original 2003 Resident Evil Outbreak inventory overlay" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Opaque neon-blue panels and large bottom text boxes cover nearly the entire screen — dangerous in a real-time online co-op game that never pauses.</p>
+            </div>
+            <div class="ba-card featured">
+              <div class="ba-label emerald">Remake Concept (2023 · 16:9)</div>
+              <button class="sf-board-btn" type="button" data-lightbox-src="assets/outbreak/inventory_remake.jpg" data-lightbox-title="Co-Op Inventory HUD — Remake Concept (2023)" style="background:#050914;">
+                <img src="assets/outbreak/inventory_remake.jpg" alt="Modernized Resident Evil Outbreak translucent real-time co-op inventory HUD" />
+                <span class="zoom-hint">Zoom</span>
+              </button>
+              <p>Preserves an <strong>unobstructed center gameplay sightline</strong> during non-pausing co-op play, maps <code>LB MAP / INVENTORY / RB FILES</code> cleanly to controller bumpers, docks 3 squadmates' 4-slot inventories on the left for instant item coordination, and keeps personal 8-slot gear + infection HUD cleanly on the right.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 Playable Build Craft & Accessibility Evolution -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">2023 XD Concept → 2026 Playable Build</span>
+            <h2>Video game UI systems &amp; 10-foot WCAG upgrades shipped in the live demo</h2>
+          </div>
+        </div>
+
+        <div class="hairline-list">
+          <div class="hairline-row">
+            <span class="row-num emerald">01</span>
+            <div>
+              <h3>Directional Scrims &amp; Smoked Prompt Containers for 10-Foot Readability</h3>
+              <p>In the 2023 XD draft, scenario flavor text and footer prompts sat directly over bright bar lighting and detailed portraits. In the 2026 playable build, every controller prompt bar and session mode indicator sits inside a subtle smoked-obsidian container for reliable contrast, and toggling <strong>2026 WCAG Craft</strong> adds a directional gradient scrim, high-contrast focus edge, and bumped 10-foot typography live.</p>
+            </div>
+          </div>
+          <div class="hairline-row">
+            <span class="row-num">02</span>
+            <div>
+              <h3>Co-Op Health ECG Outlines, Blueprint Map &amp; Living Viral Dish</h3>
+              <p>Adapted Capcom's signature green/amber/crimson ECG heartbeat monitor directly onto each squadmate's container outline so co-op health states read at a glance without pausing. Paired with a multi-floor <code>2F/1F</code> search-state blueprint map, a stacked-paper dossier Files reader, weapon-scoped ammo inspection, and a stationary corner-cropped viral dish with live canvas-rendered bacterial colony growth.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-study" style="margin-top:48px;">
+          <div>
+            <span class="eyebrow emerald">Background &amp; Credentials</span>
+            <h3>About Rick Watson</h3>
+            <p>12+ years of freelance design, technical systems operations across Google &amp; AWS, and UX &amp; AI certifications.</p>
+          </div>
+          <a class="btn btn-primary" href="about.html">View About &amp; Resume →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Console UI zoom viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <div class="lightbox-title"></div>
+        <div class="lightbox-controls">
+          <button class="btn btn-secondary" type="button" data-lb-prev aria-label="Previous image">← Prev</button>
+          <button class="btn btn-secondary" type="button" data-lb-next aria-label="Next image">Next →</button>
+          <button class="btn btn-primary" type="button" data-lb-close aria-label="Close zoom viewer">Close (Esc)</button>
+        </div>
+      </div>
+      <img class="lightbox-img" src="" alt="" style="background:#050914;" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">Frederick (Rick) Watson · UX &amp; Product Designer</div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="ctv-prototype.html">CTV Demo</a>
+        <a href="about.html">About</a>
+        <a href="mailto:frederickwatsonthird@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="outbreak-demo.js"></script>
+</body>
+</html>
