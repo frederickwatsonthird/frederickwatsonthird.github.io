@@ -78,7 +78,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(17, 27, 54, 0.94);
   border: 1px solid var(--border);
   border-bottom: none;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -94,7 +94,7 @@
 
 .ys-tool-pill {
   appearance: none;
-  background: rgba(30, 41, 59, 0.78);
+  background: rgba(23, 37, 71, 0.82);
   border: 1px solid rgba(148, 163, 184, 0.24);
   color: var(--text-secondary);
   font-family: var(--font-body);
@@ -112,23 +112,23 @@
 }
 
 .ys-tool-pill.active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.8);
+  background: rgba(166, 200, 255, 0.2);
+  border-color: rgba(166, 200, 255, 0.85);
   color: #ffffff;
 }
 
 .ys-tool-pill.is-emerald.active,
 .ys-tool-pill.is-emerald[aria-pressed="true"] {
-  background: rgba(52, 211, 153, 0.18);
-  border-color: rgba(52, 211, 153, 0.8);
-  color: #a7f3d0;
+  background: rgba(245, 176, 197, 0.2);
+  border-color: rgba(245, 176, 197, 0.85);
+  color: #fdd6e2;
 }
 
 /* Outer Dark Showcase Frame holding the morphing responsive viewport */
 .ys-viewport-backdrop {
   background:
     radial-gradient(720px 340px at 50% 0%, rgba(205, 232, 220, 0.1), transparent 72%),
-    #0b1120;
+    #080d1d;
   border: 1px solid var(--border);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   padding: 20px;
@@ -1419,7 +1419,7 @@
   gap: 7px;
   padding: 5px 9px;
   border-radius: 7px;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(11, 18, 38, 0.78);
   border: 1px solid var(--border-subtle);
   font-size: 0.76rem;
   color: var(--text-secondary);
