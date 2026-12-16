@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YardSign Case Study — Frederick (Rick) Watson</title>
-  <meta name="description" content="YardSign responsive web, tablet, and mobile UX case study by Frederick (Rick) Watson — multi-sided community marketplace, 10-participant remote usability study, and privacy-first geolocation." />
+  <title>YardSign Live Flow &amp; Case Study — Frederick (Rick) Watson</title>
+  <meta name="description" content="YardSign live multi-breakpoint interactive prototype and UX case study by Frederick (Rick) Watson — bridging volunteer community work and the gig economy for underserved neighborhoods." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,SOFT,wght@9..144,50,600..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="yardsign-demo.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -41,39 +42,240 @@
     <section class="cs-hero">
       <div class="container">
         <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
-        <span class="eyebrow">Case Study 01 · Responsive Product UX</span>
-        <h1>YardSign bridges physical neighborhood boards and digital access.</h1>
+        <span class="eyebrow emerald">Live Multi-Breakpoint Prototype · Responsive Product UX</span>
+        <h1>YardSign bridges volunteer community work and the gig economy.</h1>
         <p class="hero-sub">
-          A multi-sided community service platform connecting neighborhood hosts, local volunteers, and community funders across desktop, tablet, and mobile — designed for equitable access including non-smartphone residents.
+          A multi-sided neighborhood platform delivering a two-fold benefit for underserved communities often missed or priced out by gig-economy apps like TaskRabbit or Angi — connecting local hosts, volunteers, and community funders across desktop, tablet, mobile, and off-platform mail.
         </p>
 
         <div class="cs-meta-grid">
           <div>
             <div class="meta-k">Role</div>
-            <div class="meta-v">Solo E2E UXD &amp; UXR</div>
+            <div class="meta-v">Solo E2E UXD, UXR &amp; UI Systems</div>
           </div>
           <div>
-            <div class="meta-k">Platforms</div>
-            <div class="meta-v">Desktop, Tablet &amp; Mobile</div>
+            <div class="meta-k">Evolution</div>
+            <div class="meta-v">2022 Research → 2026 Live Rebuild</div>
           </div>
           <div>
             <div class="meta-k">Validation</div>
             <div class="meta-v">10 Remote Participants (2×5)</div>
           </div>
           <div>
-            <div class="meta-k">Methods</div>
-            <div class="meta-v">2-Week Design Sprint, IA, WCAG</div>
+            <div class="meta-k">Tooling</div>
+            <div class="meta-v">HTML/CSS/JS · Material Design 3 · Figma</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Hero Mockup -->
-    <section class="section-tight">
-      <div class="container">
-        <div class="visual-stage transparent-stage">
-          <img src="assets/yardsign/ys_hero.png" alt="YardSign desktop and mobile companion screens" style="max-height:440px;" />
-          <p class="visual-caption">Companion desktop and mobile views pairing community bulletin cards with persistent navigation drawers.</p>
+    <!-- Live Interactive Multi-Breakpoint YardSign Prototype Stage -->
+    <section class="ys-stage-section" aria-label="Interactive YardSign multi-breakpoint prototype">
+      <div class="container" id="yardsign-demo-root">
+        <div class="ys-toolbar">
+          <div class="ys-device-pills" role="group" aria-label="Switch responsive viewport">
+            <button type="button" class="ys-tool-pill active" data-ys-device="desktop" aria-pressed="true">Desktop · 3-Col</button>
+            <button type="button" class="ys-tool-pill" data-ys-device="tablet" aria-pressed="false">Tablet · 2-Col</button>
+            <button type="button" class="ys-tool-pill" data-ys-device="mobile" aria-pressed="false">Mobile · Split Flow</button>
+          </div>
+
+          <div class="ys-flow-pills" role="group" aria-label="Jump to interactive journey step">
+            <button type="button" class="ys-tool-pill active" data-ys-jump="board">Discover Board</button>
+            <button type="button" class="ys-tool-pill" data-ys-jump="create">Create a Sign</button>
+            <button type="button" class="ys-tool-pill" data-ys-jump="preview">Split Mobile Preview</button>
+            <button type="button" class="ys-tool-pill" data-ys-jump="mailout">Free Mailout</button>
+            <button type="button" class="ys-tool-pill is-emerald" id="ys-token-toggle" aria-pressed="false">M3 Tokens &amp; 8dp Grid</button>
+          </div>
+        </div>
+
+        <div class="ys-viewport-backdrop">
+          <div class="ys-device-frame ys-app" id="ys-device-frame" data-device="desktop">
+            <!-- Mobile Status Bar (visible only in mobile viewport) -->
+            <div class="ys-mobile-statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="ys-mobile-notch"></span>
+              <span>5G · 100%</span>
+            </div>
+
+            <!-- Live Material Design 3 Expressive Token & 8dp Grid Inspector Bar -->
+            <div class="ys-token-banner" aria-label="Active Material Design 3 Expressive tokens">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <span class="ys-token-chip"><span class="ys-token-dot" style="background:#1b4d3e;"></span>--md-sys-color-primary #1B4D3E (9.7:1 AAA)</span>
+                <span class="ys-token-chip"><span class="ys-token-dot" style="background:#faf7f2;"></span>--md-sys-color-surface #FAF7F2</span>
+                <span class="ys-token-chip"><span class="ys-token-dot" style="background:#b44c2e;"></span>--md-sys-color-tertiary #B44C2E (5.1:1)</span>
+                <span class="ys-token-chip"><span class="ys-token-dot" style="background:#cde8dc;"></span>--md-sys-color-primary-container #CDE8DC</span>
+              </div>
+              <span class="ys-token-chip">M3 Expressive · Fraunces + DM Sans · 8dp Grid</span>
+            </div>
+
+            <!-- App Shell -->
+            <div class="ys-shell">
+              <!-- Mobile Top App Bar -->
+              <div class="ys-mobile-header">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="ys-logo-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                      <rect x="3" y="3" width="14" height="9" rx="2" stroke="#ffffff" stroke-width="1.8"/>
+                      <path d="M10 12V18M6.5 18H13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="ys-brand-name">YardSign</span>
+                </div>
+                <span style="font-size:0.72rem;font-weight:700;color:#08261d;background:#cde8dc;padding:4px 10px;border-radius:999px;">Bexley, OH · 78°F</span>
+              </div>
+
+              <!-- Left Persistent Navigation Drawer (Desktop & Tablet) -->
+              <aside class="ys-left-rail" aria-label="YardSign primary navigation">
+                <div class="ys-brand-lockup">
+                  <span class="ys-logo-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                      <rect x="3" y="3" width="14" height="9" rx="2" stroke="#ffffff" stroke-width="1.8"/>
+                      <path d="M10 12V18M6.5 18H13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="ys-brand-name">YardSign</div>
+                    <div style="font-size:0.68rem;color:#4c534d;line-height:1.2;">Bexley, OH · 43209</div>
+                  </div>
+                </div>
+
+                <button type="button" class="ys-create-cta" data-ys-nav="create">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+                  <span>Create a Sign</span>
+                </button>
+
+                <button type="button" class="ys-nav-btn active" data-ys-nav="board">
+                  <span class="ys-nav-left">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Discover Board</span>
+                  </span>
+                  <span class="ys-nav-count" id="ys-count-board">4</span>
+                </button>
+
+                <button type="button" class="ys-nav-btn" data-ys-nav="map">
+                  <span class="ys-nav-left">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17S4.5 12.2 4.5 8.2a5.5 5.5 0 1111 0C15.5 12.2 10 17 10 17z" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8.2" r="2" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Privacy Map</span>
+                  </span>
+                </button>
+
+                <button type="button" class="ys-nav-btn" data-ys-nav="messages">
+                  <span class="ys-nav-left">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4h9A1.5 1.5 0 0116 5.5v6A1.5 1.5 0 0114.5 13H8l-3.5 3v-3h0A1.5 1.5 0 014 11.5v-6z" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Messages</span>
+                  </span>
+                  <span class="ys-nav-count" id="ys-count-messages">2</span>
+                </button>
+
+                <div class="ys-nav-divider"></div>
+
+                <div style="margin-top:auto;padding-top:14px;">
+                  <div style="background:#fffdf9;border:1px solid #d5cdbf;border-radius:12px;padding:12px;font-size:0.72rem;color:#4c534d;">
+                    <div style="font-weight:700;color:#1b211c;margin-bottom:2px;">Library Kiosk Mode</div>
+                    Shared-computer safe · Zero social login required
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Center Scrollable Interactive Content -->
+              <div class="ys-main-scroll" id="ys-main-scroll" tabindex="0"></div>
+
+              <!-- Right Local Community Context Rail (Desktop only) -->
+              <aside class="ys-right-rail" aria-label="Bexley local context">
+                <div class="ys-context-box">
+                  <div class="ys-context-eyebrow">Local Context</div>
+                  <div class="ys-context-title">Bexley, Ohio</div>
+                  <div class="ys-context-row">
+                    <span>Weather</span>
+                    <strong style="color:#1b211c;">78°F · Sunny</strong>
+                  </div>
+                  <div class="ys-context-row">
+                    <span>Active Signs</span>
+                    <strong style="color:#1b4d3e;">0.5 mi radius</strong>
+                  </div>
+                  <div class="ys-context-row">
+                    <span>Funded Pool</span>
+                    <strong style="color:#b44c2e;">$1,420 Civic</strong>
+                  </div>
+                </div>
+
+                <div class="ys-context-box">
+                  <div class="ys-context-eyebrow">Local News</div>
+                  <div style="font-size:0.76rem;color:#1b211c;line-height:1.45;margin-bottom:8px;">
+                    <strong>Bexley Public Library</strong> extended weekday computer-lab hours through 8 PM for residents posting signs.
+                  </div>
+                  <div style="font-size:0.74rem;color:#4c534d;line-height:1.4;">
+                    Summer youth volunteer stipends are now open for neighborhood sponsors.
+                  </div>
+                </div>
+
+                <div class="ys-mail-callout">
+                  <h4>Mail a Physical Sign</h4>
+                  <p>Reach neighbors who do not own smartphones with free 4×6 illustrated postcards and a phone RSVP code.</p>
+                  <button type="button" class="ys-btn-emerald" style="width:100%;" id="ys-rail-mailout">Inspect &amp; Flip Postcard</button>
+                </div>
+              </aside>
+
+              <!-- M3 Compact Floating Extended FAB (16dp shape, anchored above Nav Bar) -->
+              <button type="button" class="ys-mob-fab" id="ys-mob-fab" data-ys-nav="create" aria-label="Create a Sign">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>New Sign</span>
+              </button>
+
+              <!-- M3 Compact Bottom Navigation Bar (64x32dp active pill indicators) -->
+              <nav class="ys-mobile-bottombar" aria-label="Mobile YardSign navigation">
+                <button type="button" class="ys-mob-tab active" data-ys-nav="board">
+                  <span class="ys-mob-indicator">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+                  </span>
+                  <span>Board</span>
+                </button>
+                <button type="button" class="ys-mob-tab" data-ys-nav="map">
+                  <span class="ys-mob-indicator">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17S4.5 12.2 4.5 8.2a5.5 5.5 0 1111 0C15.5 12.2 10 17 10 17z" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="8.2" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+                  </span>
+                  <span>Map</span>
+                </button>
+                <button type="button" class="ys-mob-tab" data-ys-nav="messages">
+                  <span class="ys-mob-indicator">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 015.5 4h9A1.5 1.5 0 0116 5.5v6A1.5 1.5 0 0114.5 13H8l-3.5 3v-3h0A1.5 1.5 0 014 11.5v-6z" stroke="currentColor" stroke-width="1.8"/></svg>
+                  </span>
+                  <span>Inbox</span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- Interactive Modal Overlay (Apply + Privacy Unlock / Message / Postcard Mailout) -->
+            <div class="ys-modal-backdrop" id="ys-modal-backdrop" role="dialog" aria-modal="true" aria-label="YardSign detail dialog">
+              <div class="ys-modal-card" id="ys-modal-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Material Design 3 Expressive Spec Strip below the interactive prototype -->
+        <div class="ys-system-grid">
+          <div class="ys-spec-card">
+            <span class="eyebrow">Material 3 Expressive Color Roles</span>
+            <h3 style="font-size:1.02rem;margin:4px 0 6px;">Warm Paper &amp; Civic Forest tokens</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Replaced 2022 cobalt/neon accents with warm sunlit-paper tonal stepping (<code>#FAF7F2</code> → <code>#E4DBCC</code>), Deep Civic Forest primary, and Bexley Brick accents.</p>
+            <div class="ys-spec-swatches">
+              <span class="ys-swatch-chip"><span class="ys-swatch-box" style="background:#1b4d3e;"></span>Forest · 9.7:1</span>
+              <span class="ys-swatch-chip"><span class="ys-swatch-box" style="background:#b44c2e;"></span>Brick · 5.1:1</span>
+              <span class="ys-swatch-chip"><span class="ys-swatch-box" style="background:#faf7f2;"></span>Paper</span>
+            </div>
+          </div>
+
+          <div class="ys-spec-card">
+            <span class="eyebrow emerald">Editorial Craft &amp; M3 Geometry</span>
+            <h3 style="font-size:1.02rem;margin:4px 0 6px;">Physical warmth meets strict M3</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Pairs cohesive risograph neighborhood artwork and <code>Fraunces</code> editorial headlines with M3 pill buttons, <code>8dp</code> checkmark chips, <code>16dp</code> Extended FAB, and <code>64×32dp</code> mobile nav pills.</p>
+          </div>
+
+          <div class="ys-spec-card">
+            <span class="eyebrow">Tactile Delight &amp; Responsive Parity</span>
+            <h3 style="font-size:1.02rem;margin:4px 0 6px;">3D postcard flip &amp; pin-drop map</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Inspect the flippable 4×6 physical postcard with USPS ink-stamp confirmation, animated Host Approval pin-drop, and live Expanded → Medium → Compact viewport morphing.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -84,8 +286,19 @@
         <div class="section-header">
           <div>
             <span class="eyebrow">01 · Discovery &amp; Competitive Gaps</span>
-            <h2>Community research exposed trust gaps and digital-access barriers</h2>
-            <p class="section-lead">Shifting commutes and neighborhood change reduced the reach of physical yard signs and flyers, yet existing digital platforms left underserved residents behind.</p>
+            <h2>Bridging charitable volunteer work and the gig economy for underserved neighborhoods</h2>
+            <p class="section-lead">Commercial gig platforms like TaskRabbit and Angi assume smartphones, cards on file, and high service fees — pricing out residents who need everyday local help most. YardSign delivers a two-fold benefit that meets both helpers and underserved neighbors where they are.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px;">
+          <div class="pillar-item emerald">
+            <h3>1. Why helpers choose community-funded work</h3>
+            <p>Instead of trading off between unpaid volunteering and fee-heavy gig platforms, local helpers and students can earn fair civic-funded stipends — or donate time on their own terms — while seeing direct, visible impact in their own neighborhood.</p>
+          </div>
+          <div class="pillar-item sky">
+            <h3>2. Two-fold uplift for underserved communities</h3>
+            <p>Neighbors who lack smartphones, credit cards on file, or gig-app budgets receive trusted everyday help via library desktops and free physical postcards — while civic sponsor dollars stay circulating within the local community.</p>
           </div>
         </div>
 
@@ -95,14 +308,14 @@
               <span class="row-num emerald">A</span>
               <div>
                 <h3>Public-Service Resident (No Smartphone)</h3>
-                <p>Relying on library desktops to promote neighborhood potlucks, yard sales, and library events after flyers proved expensive and inconsistent.</p>
+                <p>Relying on library desktops to promote neighborhood potlucks, yard sales, and library events after flyers proved expensive and commercial gig apps were out of reach.</p>
               </div>
             </div>
             <div class="hairline-row">
               <span class="row-num">B</span>
               <div>
                 <h3>New Local Volunteer</h3>
-                <p>Commuting student seeking free and paid volunteer opportunities in nearby underserved neighborhoods, easily missing physical flyers.</p>
+                <p>Commuting student choosing between unpaid charity and gig-economy side work — seeking transparent, community-funded and volunteer opportunities in nearby underserved neighborhoods.</p>
               </div>
             </div>
           </div>
@@ -113,7 +326,7 @@
                 <tr>
                   <th>Platform</th>
                   <th>Verified Local Trust</th>
-                  <th>User-Controlled Help</th>
+                  <th>Access &amp; Funding Model</th>
                   <th>Off-Platform Reach</th>
                 </tr>
               </thead>
@@ -121,8 +334,14 @@
                 <tr class="highlight-row">
                   <td>YardSign</td>
                   <td>Blurred radius until approved</td>
-                  <td>Direct community terms</td>
+                  <td>Volunteer + civic-funded stipends</td>
                   <td>Physical mail &amp; shared web</td>
+                </tr>
+                <tr>
+                  <td>TaskRabbit / Angi</td>
+                  <td>Contractor-marketplace tiers</td>
+                  <td>High platform fees &amp; commercial rates</td>
+                  <td>Smartphone &amp; card required</td>
                 </tr>
                 <tr>
                   <td>Nextdoor</td>
@@ -331,7 +550,7 @@
               <span class="row-num">03</span>
               <div>
                 <h3>Contextual Inline Tips</h3>
-                <p>Surfaced organic guidance (including free off-platform physical mailouts) right at confirmation instead of burying key equity features in settings.</p>
+                <p>Surfaced organic guidance (including free off-platform physical mailouts) right at confirmation instead of burying key accessibility features in settings.</p>
               </div>
             </div>
           </div>
@@ -344,17 +563,17 @@
       <div class="container" data-switcher>
         <div class="section-header">
           <div>
-            <span class="eyebrow emerald">05 · Responsive Systems &amp; Accessibility</span>
-            <h2>One card and drawer language across three form factors</h2>
-            <p class="section-lead">Switch views below to inspect how the design system adapts from desktop bulletin grids to tablet and mobile creation flows.</p>
+            <span class="eyebrow emerald">05 · Original 2022 Sprint Artifacts (Pre-2026 Rebuild)</span>
+            <h2>Tracing the evolution from 2022 Figma study to 2026 tokenized system</h2>
+            <p class="section-lead">Inspect the original 2022 usability-tested screens below to compare the early visual language against the upgraded live multi-breakpoint system above.</p>
           </div>
         </div>
 
-        <div class="switcher-bar" role="tablist" aria-label="YardSign responsive artifact views">
-          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">All 3 Devices Trio</button>
-          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Desktop Confirmation &amp; Tips</button>
-          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Desktop Bulletin Wireframe</button>
-          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">Mobile Split Preview</button>
+        <div class="switcher-bar" role="tablist" aria-label="YardSign original 2022 artifact views">
+          <button class="switch-btn" role="tab" aria-selected="true" tabindex="0">2022 All 3 Devices Trio</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">2022 Desktop Confirmation</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">2022 Bulletin Wireframe</button>
+          <button class="switch-btn" role="tab" aria-selected="false" tabindex="-1">2022 Mobile Split Preview</button>
         </div>
 
         <div class="switch-panel active" role="tabpanel">
@@ -450,5 +669,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="yardsign-demo.js"></script>
 </body>
 </html>

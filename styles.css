@@ -728,6 +728,133 @@ p {
   border-radius: 5px;
 }
 
+/* Home Page YardSign 2026 Live-Coded Miniature Preview */
+.ys-home-preview {
+  display: grid;
+  grid-template-columns: 1.55fr 0.72fr;
+  gap: 12px;
+  width: 100%;
+  align-items: end;
+}
+
+.ys-mini-desktop {
+  background: #faf7f2;
+  border: 2px solid #d5cdbf;
+  border-radius: 16px;
+  padding: 10px;
+  color: #1b211c;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ys-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e4dbcc;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1b4d3e;
+}
+
+.ys-mini-pill {
+  background: #cde8dc;
+  color: #08261d;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+
+.ys-mini-card {
+  background: #fffdf9;
+  border: 1px solid #d5cdbf;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ys-mini-card-art {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+}
+
+.ys-mini-card-in {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ys-mini-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed #d5cdbf;
+}
+
+.ys-mini-btn {
+  background: #1b4d3e;
+  color: #fffdf9;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.ys-mini-phone {
+  background: #1b211c;
+  border: 2px solid #3c5145;
+  border-radius: 16px;
+  padding: 7px;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.48);
+}
+
+.ys-mini-phone-in {
+  background: #faf7f2;
+  border-radius: 10px;
+  padding: 8px;
+  color: #1b211c;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ys-mini-map {
+  height: 58px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 52% 52%, rgba(27, 77, 62, 0.28) 0%, rgba(27, 77, 62, 0.14) 36%, transparent 38%),
+    linear-gradient(90deg, transparent 48%, #fffdf9 48%, #fffdf9 53%, transparent 53%),
+    linear-gradient(0deg, transparent 44%, #fffdf9 44%, #fffdf9 50%, transparent 50%),
+    #e5ecd9;
+  border: 1px solid #d5cdbf;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px;
+}
+
+.ys-mini-radius-tag {
+  background: rgba(15, 23, 42, 0.86);
+  color: #f8fafc;
+  font-size: 0.52rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
 /* Tier 2: Compact 2-Column Visual Craft & Feature Explorations */
 .tier-divider {
   margin-top: 56px;
@@ -1424,6 +1551,53 @@ tr.highlight-row td:first-child {
   .certs-grid,
   .explorations-grid,
   .ba-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact Work-First Homepage Intro Bar (leads with flagship work above the fold) */
+.work-hero {
+  padding: 40px 0 32px;
+}
+
+.work-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.work-hero-copy {
+  max-width: 720px;
+}
+
+.work-hero-copy h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.work-hero-sub {
+  margin: 12px 0 0;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.work-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.explorations-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 780px) {
+  .explorations-grid.two-col {
     grid-template-columns: 1fr;
   }
 }
