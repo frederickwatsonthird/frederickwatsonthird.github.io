@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PlayStation Classics — 10-Foot Console UI &amp; Design System — Frederick (Rick) Watson</title>
+  <meta name="description" content="Revived 10-foot PlayStation Classics console UI prototype and multi-era design system by Frederick (Rick) Watson, featuring bespoke PS1–PS4 hardware artwork, era-reactive animated backgrounds, and Gamepad API navigation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ps-classics.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Frederick Watson Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#172547" stroke="#253661" stroke-width="1.5"/>
+          <path d="M9 24V12H16.5M9 18H14.5" stroke="#A6C8FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 12L21 24L23.8 16.5L26.6 24L29 12" stroke="#F5B0C5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rick Watson</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ctv-prototype.html" class="nav-pill">CTV Demo ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <a class="breadcrumb" href="index.html">← Back to Selected Work</a>
+        <span class="eyebrow emerald">Interactive Prototype · 10-Foot Console UI &amp; Multi-Era Design System</span>
+        <h1>PlayStation Classics — Console Platform Revival</h1>
+        <p class="hero-sub">
+          Revived from an earlier unfinished design-system exploration into a focused, playable 10-foot console vertical slice—using 100% real assets with zero placeholder cards. Features my bespoke PlayStation 1–4 hardware tiles with era-reactive Canvas motion backdrops, an 8-game PS1 jewel-case library that fits 16:9 with zero scrolling, the completed <em>Bust-A-Groove 2</em> slideshow detail view, CRT/save-state controls, and native HTML5 Gamepad API navigation.
+        </p>
+
+        <div class="cs-meta-grid">
+          <div>
+            <div class="meta-k">Surface</div>
+            <div class="meta-v">10-Foot Console UI (16:9 TV)</div>
+          </div>
+          <div>
+            <div class="meta-k">Input Model</div>
+            <div class="meta-v">Gamepad API + 5-Way Keyboard + Mouse</div>
+          </div>
+          <div>
+            <div class="meta-k">Design System</div>
+            <div class="meta-v">4-Era Motion &amp; WCAG AA Focus Tokens</div>
+          </div>
+          <div>
+            <div class="meta-k">Evolution</div>
+            <div class="meta-v">3-Frame Concept → Full Playable Build</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Console Prototype -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">Live Playable Console Simulator</span>
+            <h2>Navigate PS1–PS4 with a Gamepad, Arrow Keys, or Click</h2>
+            <p class="section-lead">
+              Highlight any console on Frame 1 to watch the animated background morph to that generation. Use <strong>Arrow keys + Enter / Esc</strong>, <strong>Q / E</strong> (L1 / R1 tabs), <strong>[ / ]</strong> (carousel slides), <strong>S</strong> (Search), or plug in a DualSense / Xbox controller.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prototype Inspector Toolbar -->
+        <div class="psc-toolbar">
+          <div class="psc-state-pills" role="group" aria-label="Jump to console flow frame">
+            <span class="psc-pill-label">Flow:</span>
+            <button class="psc-mode-btn" type="button" data-jump="consoles" aria-pressed="true">1. Consoles</button>
+            <button class="psc-mode-btn" type="button" data-jump="ps1-library" aria-pressed="false">2. PS1 Library</button>
+            <button class="psc-mode-btn" type="button" data-jump="bag2-detail" aria-pressed="false">3. Bust-A-Groove 2</button>
+          </div>
+
+          <div class="psc-overlay-toggles">
+            <span id="pscGamepadPill" class="psc-gamepad-pill" role="status" aria-live="polite">⌨️ D-Pad Ready</span>
+            <button id="toggleSafeZone" class="psc-toggle-chip" type="button" aria-pressed="false">
+              <span class="dot"></span> 5% Safe Zone
+            </button>
+            <button id="toggleCrt" class="psc-toggle-chip" type="button" aria-pressed="false">
+              <span class="dot"></span> CRT
+            </button>
+            <button id="toggleAudio" class="psc-toggle-chip" type="button" aria-pressed="true">
+              <span class="dot"></span> Audio
+            </button>
+            <button id="toggleFullscreen" class="psc-toggle-chip" type="button" aria-pressed="false">
+              ⛶ Fullscreen
+            </button>
+          </div>
+        </div>
+
+        <!-- 16:9 Living-Room Console Viewport -->
+        <div class="psc-tv-bezel">
+          <div id="pscViewport" class="psc-viewport" tabindex="0" aria-label="PlayStation Classics interactive 10-foot console prototype">
+            <canvas id="pscBgCanvas" class="psc-bg-canvas" aria-hidden="true"></canvas>
+            <div class="psc-bg-vignette" aria-hidden="true"></div>
+            <div class="psc-safe-zone" aria-hidden="true"></div>
+            <div class="psc-crt-overlay" aria-hidden="true"></div>
+
+            <!-- Top Persistent Console Bar -->
+            <header class="psc-topbar">
+              <button id="pscBrandBtn" class="psc-brand-btn" type="button" title="Return to Consoles Hub">
+                <svg class="psc-brand-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="28" height="28" rx="7" fill="#0057c2" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                  <path d="M13 8V23M13 11.5C16.5 10.5 19.5 12 19.5 14.8C19.5 17.5 16.5 18.6 13 17.8" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8.5 21.5C11.2 20.4 15.2 20.3 18.2 21.2C20.5 21.9 22.8 21.6 24 20.6" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>PlayStation <span class="psc-brand-sub">Classics</span></span>
+              </button>
+
+              <nav class="psc-tabs-nav" aria-label="Console primary navigation">
+                <button id="btnL1" class="psc-shoulder-pill" type="button" aria-label="Previous tab (L1)">L1</button>
+                <button class="psc-tab-btn" type="button" data-tab="home">Home</button>
+                <button class="psc-tab-btn is-active" type="button" data-tab="consoles">Consoles</button>
+                <button class="psc-tab-btn" type="button" data-tab="favorites">
+                  Favorites <span id="pscFavBadge" class="psc-fav-count">4</span>
+                </button>
+                <button id="btnR1" class="psc-shoulder-pill" type="button" aria-label="Next tab (R1)">R1</button>
+              </nav>
+
+              <div class="psc-top-right">
+                <button id="btnOpenSearch" class="psc-icon-btn" type="button" aria-label="Search classics">
+                  <span class="psc-sym triangle">△</span> Search
+                </button>
+                <div class="psc-profile-chip">
+                  <span>Rick_CMH</span>
+                  <span class="psc-avatar" aria-hidden="true">RW</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Dynamic View Container -->
+            <div id="pscStage" class="psc-stage" aria-live="polite"></div>
+
+            <!-- Persistent Bottom Controller Hint Legend -->
+            <footer class="psc-legend">
+              <div class="psc-legend-group" id="pscLegendContext">
+                <span class="psc-key"><span class="psc-sym cross">✕</span> Select</span>
+                <span class="psc-key"><span class="psc-sym circle">○</span> Back</span>
+                <span class="psc-key"><span class="psc-sym square">□</span> Favorite</span>
+                <span class="psc-key"><span class="psc-sym triangle">△</span> Search</span>
+              </div>
+              <div class="psc-legend-group">
+                <span class="psc-key"><span class="psc-sym">L1</span><span class="psc-sym">R1</span> Switch Tab</span>
+                <span class="psc-key"><span class="psc-sym">L2</span><span class="psc-sym">R2</span> Carousel</span>
+              </div>
+            </footer>
+
+            <!-- Search Modal (Triangle / S) -->
+            <div id="pscSearchModal" class="psc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pscSearchTitle">
+              <div class="psc-modal">
+                <div class="psc-modal-head">
+                  <h3 id="pscSearchTitle">Search PlayStation® Classics (8 Titles)</h3>
+                  <button id="btnCloseSearch" class="psc-back-pill" type="button">○ Close</button>
+                </div>
+                <input id="pscSearchInput" class="psc-search-input" type="search" placeholder="Search PS1 titles by name, genre, or year (e.g., Bust-A-Groove, Fighting, 1998)..." autocomplete="off" />
+                <div id="pscSearchResults" class="psc-search-results"></div>
+              </div>
+            </div>
+
+            <!-- Emulation & Launch Quick-Menu Modal (Play Classic / Display Settings) -->
+            <div id="pscEmuModal" class="psc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pscEmuTitle">
+              <div class="psc-modal">
+                <div class="psc-modal-head">
+                  <div>
+                    <span id="pscEmuBadge" class="psc-era-badge">PlayStation · 1999</span>
+                    <h3 id="pscEmuTitle" style="margin-top:6px;">Bust-A-Groove 2 — Classic Launcher</h3>
+                  </div>
+                  <button id="btnCloseEmu" class="psc-back-pill" type="button">○ Close</button>
+                </div>
+                <div class="psc-emu-grid">
+                  <div>
+                    <div id="pscEmuScreen" class="psc-emu-screen ratio-43">
+                      <img id="pscEmuImg" src="assets/ps-classics/bag2_slide1_gameplay.jpg" alt="Classic gameplay preview" />
+                    </div>
+                    <p id="pscEmuStatus" style="margin:8px 0 0;font-size:0.76rem;color:#93c5fd;">
+                      Running at 1080p up-rendered · 4:3 Original Aspect Ratio
+                    </p>
+                  </div>
+                  <div class="psc-emu-controls">
+                    <div class="psc-setting-row">
+                      <span><strong>CRT Scanline Filter</strong><br><small style="color:#94a3b8;">Authentic phosphor mask</small></span>
+                      <button id="emuCrtBtn" class="psc-chip-btn" type="button">Off</button>
+                    </div>
+                    <div class="psc-setting-row">
+                      <span><strong>Aspect Ratio</strong><br><small style="color:#94a3b8;">Original 4:3 vs. 16:9 Fill</small></span>
+                      <button id="emuRatioBtn" class="psc-chip-btn is-active" type="button">4:3 Classic</button>
+                    </div>
+                    <div class="psc-setting-row" style="flex-direction:column;align-items:stretch;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong>Memory Card Save States</strong>
+                        <small style="color:#94a3b8;">Click to save / overwrite</small>
+                      </div>
+                      <div id="pscSaveSlots" class="psc-slot-row"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before -> After Design Evolution -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow emerald">Design System Evolution · Before → After</span>
+            <h2>Reviving an unfinished 3-frame draft into a complete 10-foot platform</h2>
+            <p class="section-lead">
+              Below are the three original concept boards where this exploration paused—paired with the specific 10-foot UX, visual hierarchy, and system-token upgrades applied in the live build above.
+            </p>
+          </div>
+        </div>
+
+        <div class="psc-ba-grid">
+          <article class="psc-ba-card">
+            <img src="assets/ps-classics/original_frame1_consoles.jpg" alt="Original Frame 1 PlayStation Classics console selector draft" />
+            <div class="psc-ba-body">
+              <span class="psc-ba-tag">Frame 1 · Original Draft</span>
+              <h3>Static Blue Backdrop &amp; Thin 1px Focus Box</h3>
+              <p>
+                <strong>What worked:</strong> Strong 2×2 console grouping, bespoke PS1–PS4 hardware art, and L1/R1 shoulder-tab navigation.<br><br>
+                <strong>Upgraded in Revival:</strong> Replaced the flat backdrop with a live Canvas era engine that animates per focused generation, added WCAG AA 3px focus rings with gentle scale lift, kept artwork completely uncropped with zero floating badge clutter, and added a persistent controller legend.
+              </p>
+            </div>
+          </article>
+
+          <article class="psc-ba-card">
+            <img src="assets/ps-classics/original_frame2_library.jpg" alt="Original Frame 2 PS1 library draft" />
+            <div class="psc-ba-body">
+              <span class="psc-ba-tag">Frame 2 · Original Draft</span>
+              <h3>Competing Collage Banner &amp; Orphan Wraps</h3>
+              <p>
+                <strong>What worked:</strong> Iconic split cards pairing title metadata with authentic PS1 black-spine jewel cases.<br><br>
+                <strong>Upgraded in Revival:</strong> Replaced the bright-gray collage with a dark, focused hardware-and-synopsis hero, fixed orphan wraps (<em>Bust-A-Groove / 2</em>), swapped repeated lowercase "Playstation" labels for clean <code>Year · Genre</code> baselines, and engineered an exact 4×2 no-scroll 16:9 layout.
+              </p>
+            </div>
+          </article>
+
+          <article class="psc-ba-card">
+            <img src="assets/ps-classics/original_frame3_detail.jpg" alt="Original Frame 3 Bust-A-Groove 2 unfinished detail draft" />
+            <div class="psc-ba-body">
+              <span class="psc-ba-tag">Frame 3 · Original Draft (Paused Here)</span>
+              <h3>Unfinished Body Copy &amp; Static Carousel</h3>
+              <p>
+                <strong>What worked:</strong> Clear spatial plan—top screenshot strip, right-anchored cover art, and large left canvas for editorial copy and legal copyright.<br><br>
+                <strong>Upgraded in Revival:</strong> Wired an interactive <code>L2/R2</code> slideshow carousel using both original screenshots uncropped, populated full description copy, Play/Favorite/Back actions, cleanly typeset copyright legal text, an exact-ratio right cover frame, and a live CRT + Save-State launcher overlay.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design System Tokens -->
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PlayStation Classics Design System</span>
+            <h2>Core 10-foot tokens powering all four hardware generations</h2>
+          </div>
+        </div>
+
+        <div class="psc-token-grid">
+          <div class="psc-token-card">
+            <div class="psc-token-swatch" style="background:linear-gradient(135deg,#181c24,#3b3f4a);"></div>
+            <h4>PS1 · 1994 Graphite</h4>
+            <p>Smoked charcoal surface with rotating startup prism light and jewel-case spine framing.</p>
+          </div>
+          <div class="psc-token-card">
+            <div class="psc-token-swatch" style="background:linear-gradient(135deg,#040b24,#1d4ed8);"></div>
+            <h4>PS2 · 2000 Sapphire</h4>
+            <p>Deep cobalt void with floating translucent memory-card towers and orbiting blue orbs.</p>
+          </div>
+          <div class="psc-token-card">
+            <div class="psc-token-swatch" style="background:linear-gradient(135deg,#17051c,#6b1d57);"></div>
+            <h4>PS3 · 2006 XMB Wave</h4>
+            <p>Luminous translucent silk ribbons drifting over midnight plum with gentle starfield dust.</p>
+          </div>
+          <div class="psc-token-card">
+            <div class="psc-token-swatch" style="background:linear-gradient(135deg,#002870,#0066db);"></div>
+            <h4>PS4 · 2013 Royal Blue</h4>
+            <p>Iconic PlayStation blue particle ribbons paired with 3px white WCAG AA focus halos.</p>
+          </div>
+        </div>
+
+        <div class="next-study" style="margin-top:36px;">
+          <div>
+            <span class="eyebrow emerald">Explore More 10-Foot &amp; Game UI Work</span>
+            <h3>Resident Evil Outbreak — Playable Co-Op HUD &amp; Gamepad Prototype</h3>
+            <p>See another live 10-foot Gamepad API showcase featuring real-time ECG health canvas rendering, 8-slot co-op inventory loadouts, and an instant WCAG contrast mode.</p>
+          </div>
+          <a class="btn btn-emerald" href="outbreak-ui.html">Play RE Outbreak Demo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="portrait-name">Frederick (Rick) Watson</div>
+        <div class="footer-note">UX &amp; Interaction Designer · Columbus, Ohio · Non-commercial UX concept prototype</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="mailto:frederickwatsonthird@gmail.com">frederickwatsonthird@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="ps-classics.js"></script>
+</body>
+</html>
